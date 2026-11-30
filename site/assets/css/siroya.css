@@ -440,6 +440,12 @@ section { position: relative; }
 .gallery { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; position: sticky; top: calc(var(--nav-h) + 20px); }
 .gallery.single { grid-template-columns: minmax(0, 1fr); }
 .gallery.single .thumbs { display: none; }
+/* Desktop: the 4:5 photo fits in the window below the breadcrumbs, so the whole
+   piece is visible without scrolling; the details column takes the rest. */
+@media (min-width: 961px) {
+  .pdp { grid-template-columns: auto minmax(0, 1fr); }
+  .gallery .main-shot { width: min(max(calc((100svh - var(--nav-h) - 88px) * 4 / 5), 360px), 46vw); }
+}
 /* Phone gallery: one swipeable square strip with dots (thumbs + main shot on larger screens) */
 .swipe { display: none; }
 .swipe-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--r); }
@@ -459,7 +465,9 @@ section { position: relative; }
 .main-shot { aspect-ratio: 4 / 5; background: var(--white); cursor: zoom-in; }
 .main-shot img { transition: transform .2s ease-out, opacity .35s var(--ease); }
 .pdp-info { display: grid; gap: 22px; min-width: 0; }
-.pdp-info .coll-link { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; margin-block: -10px; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+.pdp-info .coll-link { justify-self: start; display: block; min-height: 40px; padding-block: 10px; margin-block: -10px; line-height: 1.6; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+.pdp-info .coll-link .kind { color: var(--ink-2); font-weight: 300; }
+.pdp-info .coll-link .kind::before { content: "·"; margin-inline: 0.6em; color: var(--red); }
 .pdp-info h1 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
 .pdp-info .code { font-size: 0.85rem; color: var(--ink-2); }
 .specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
