@@ -155,10 +155,18 @@
 
   /* Image slide: <picture> with the phone crop when there is one. Images other
      than the first and the next carry data-src until they are about to show. */
+  /* The 2026 photo set has smaller copies (-w480, -w960, -w1440) beside each
+     file; phones pick the one that fits. Other images are served as is. */
+  var SIZED = /(?:^|\/)(?:uploads\/2026\/11\/[a-z]+-[a-z]+-\d{2}|assets\/img\/(?:collections|categories|home)\/[a-z-]+-2026)\.jpg$/;
+  function srcsetOf(src) {
+    if (!src || !SIZED.test(src)) return "";
+    var b = src.slice(0, -4);
+    return b + "-w480.jpg 480w, " + b + "-w960.jpg 960w, " + b + "-w1440.jpg 1440w" + (/-hero-2026\.jpg$/.test(src) ? ", " + src + " 2400w" : "");
+  }
   function imageMedia(s, load, priority) {
     var pic = h("picture", { "class": "hero-zoom" });
-    if (s.image_mobile) pic.appendChild(h("source", { media: PHONE, "data-srcset": s.image_mobile }));
-    var img = h("img", { alt: s.alt || "", decoding: "async", "data-src": s.image, fetchpriority: priority ? "high" : null });
+    if (s.image_mobile) pic.appendChild(h("source", { media: PHONE, "data-srcset": srcsetOf(s.image_mobile) || s.image_mobile, sizes: "100vw" }));
+    var img = h("img", { alt: s.alt || "", decoding: "async", "data-src": s.image, "data-sizedset": srcsetOf(s.image) || null, sizes: srcsetOf(s.image) ? "100vw" : null, fetchpriority: priority ? "high" : null });
     img.addEventListener("error", function () { img.style.visibility = "hidden"; });
     pic.appendChild(img);
     var m = h("div", { "class": "hero-media" + (s.image_mobile ? " has-mobile" : ""), "data-focus": s.focus }, [pic]);
@@ -169,7 +177,10 @@
     var src = m.querySelector("source[data-srcset]");
     if (src) { src.setAttribute("srcset", src.getAttribute("data-srcset")); src.removeAttribute("data-srcset"); }
     var img = m.querySelector("img[data-src]");
-    if (img) { img.setAttribute("src", img.getAttribute("data-src")); img.removeAttribute("data-src"); }
+    if (img) {
+      if (img.hasAttribute("data-sizedset")) { img.setAttribute("srcset", img.getAttribute("data-sizedset")); img.removeAttribute("data-sizedset"); }
+      img.setAttribute("src", img.getAttribute("data-src")); img.removeAttribute("data-src");
+    }
   }
   // Resolves once the slide's image is decoded, or after max ms whatever happens
   function ready(m, max) {
@@ -556,6 +567,8 @@
     var img = pic && pic.querySelector("img");
     if (pic) pic.setAttribute("href", url);
     if (img && image && img.getAttribute("src") !== image) {
+      var ss = srcsetOf(image);
+      if (ss) { img.setAttribute("srcset", ss); img.setAttribute("sizes", "(max-width: 960px) 100vw, 50vw"); } else img.removeAttribute("srcset");
       img.setAttribute("src", image);
       img.setAttribute("alt", kind ? name + ", " + kind : name);
       img.style.objectPosition = image === mediaPath(r.hero) ? "66% center" : "center";
@@ -593,7 +606,7 @@
     fp.forEach(function (p) {
       var im = (p.images || [])[0];
       var a = h("a", { href: "product.html?p=" + encodeURIComponent(p.id), "class": "zoom" }, [
-        h("div", { "class": "frame" }, [im ? h("img", { src: im, alt: str(p.name, 200), loading: "lazy", decoding: "async" }) : h("div", { "class": "slot" }, [str(p.name, 200)])]),
+        h("div", { "class": "frame" }, [im ? h("img", { src: im, srcset: srcsetOf(im) || null, sizes: srcsetOf(im) ? "(max-width: 760px) 45vw, 12vw" : null, alt: str(p.name, 200), loading: "lazy", decoding: "async" }) : h("div", { "class": "slot" }, [str(p.name, 200)])]),
         h("p", null, [str(p.name, 200)])
       ]);
       mini.appendChild(a);

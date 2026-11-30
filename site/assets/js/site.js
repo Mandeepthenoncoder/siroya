@@ -11,9 +11,30 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const media = (src, label, dark) => src
-    ? `<img src="${esc(src)}" alt="${esc(label)}" loading="lazy" decoding="async">`
+  // The 2026 photo set has smaller copies (-w480, -w960, -w1440) beside each
+  // file, so phones download a size that fits. Other images are served as is.
+  const SIZED = /(?:^|\/)(?:uploads\/2026\/11\/[a-z]+-[a-z]+-\d{2}|assets\/img\/(?:collections|categories|home)\/[a-z-]+-2026)\.jpg$/;
+  const srcsetOf = src => {
+    if (!SIZED.test(String(src || ""))) return "";
+    const b = String(src).slice(0, -4);
+    return `${b}-w480.jpg 480w, ${b}-w960.jpg 960w, ${b}-w1440.jpg 1440w${/-hero-2026\.jpg$/.test(src) ? `, ${src} 2400w` : ""}`;
+  };
+  const sized = (src, sizes) => { const s = srcsetOf(src); return s ? ` srcset="${esc(s)}" sizes="${esc(sizes || "100vw")}"` : ""; };
+  // Rendered widths, for the browser to pick a copy
+  const SZ = {
+    card: "(max-width: 760px) 50vw, (max-width: 960px) 33vw, 25vw",
+    half: "(max-width: 960px) 100vw, 50vw",
+    coll: "(max-width: 760px) 75vw, (max-width: 960px) 45vw, 30vw",
+    cat: "(max-width: 760px) 40vw, 16vw",
+    mini: "(max-width: 760px) 45vw, 12vw",
+    mega: "180px",
+    shot: "(max-width: 760px) 100vw, (max-width: 960px) 50vw, 46vw",
+  };
+  const media = (src, label, dark, sizes) => src
+    ? `<img src="${esc(src)}" alt="${esc(label)}"${sized(src, sizes)} loading="lazy" decoding="async">`
     : `<div class="slot${dark ? " dark" : ""}">${esc(label)}</div>`;
+  // Collection banners: the portrait photo on phones instead of a crop of the wide one
+  const phoneHero = src => { const m = /^assets\/img\/collections\/([a-z-]+)-hero-2026\.jpg$/.exec(String(src || "")); return m ? `assets/img/home/${m[1]}-banner-mobile-2026.jpg` : ""; };
   const coll = slug => S.collections.find(c => c.slug === slug);
   const catOf = slug => S.categories.find(c => c.slug === slug);
   const productUrl = p => `product.html?p=${encodeURIComponent(p.id)}`;
@@ -172,7 +193,7 @@
         <div class="mega-cats${cats.length > 8 ? " two" : ""}">${cats.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join("")}</div>
       </div>` : ""}
       <div class="mega-feature">
-        ${S.collections.slice(0, 3).map(c => `<a class="zoom" href="${collUrl(c)}"><div class="frame">${media(c.cover, c.name + " cover")}</div><p>${esc(c.name)}</p></a>`).join("")}
+        ${S.collections.slice(0, 3).map(c => `<a class="zoom" href="${collUrl(c)}"><div class="frame">${media(c.cover, c.name + " cover", false, SZ.mega)}</div><p>${esc(c.name)}</p></a>`).join("")}
       </div>`;
     const dn = $("#drawer .drawer-nav");
     if (dn) dn.innerHTML = `
@@ -354,7 +375,7 @@
   /* ---------------- Shared blocks ---------------- */
   const collCard = (c, extra = "") => `
     <a class="coll-card zoom ${extra}" href="${collUrl(c)}">
-      <div class="frame">${media(c.cover, c.name + " cover, portrait 3:4")}
+      <div class="frame">${media(c.cover, c.name + " cover, portrait 3:4", false, SZ.coll)}
         <div class="over"><span>${esc(c.kind)}</span><h3>${esc(c.name)}</h3>${extra.includes("with-desc") && c.short ? `<p>${esc(c.short)}</p>` : ""}</div>
       </div>
     </a>`;
@@ -367,14 +388,14 @@
     const im = p.images || [];
     return `
     <a class="p-card zoom rv" style="--i:${i % 4}" href="${productUrl(p)}">
-      <div class="frame">${im[0] ? `<img src="${esc(im[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async">${im[1] ? `<img class="alt" src="${esc(im[1])}" alt="" loading="lazy" decoding="async">` : ""}` : media("", "Product photo 4:5")}</div>
+      <div class="frame">${im[0] ? `<img src="${esc(im[0])}" alt="${esc(p.name)}"${sized(im[0], SZ.card)} loading="lazy" decoding="async">${im[1] ? `<img class="alt" src="${esc(im[1])}" alt=""${sized(im[1], SZ.card)} loading="lazy" decoding="async">` : ""}` : media("", "Product photo 4:5")}</div>
       <div class="p-body"><h3>${esc(p.name)}</h3><p class="meta">${metaHTML(p.metal)}</p></div>
       <span class="enq"><i class="ph ph-whatsapp-logo"></i>Enquire</span>
     </a>`;
   };
   const catTile = (c, i = 0, rv = true) => `
     <a class="cat zoom${rv ? " rv" : ""}" style="--i:${i % 6}" href="${catUrl(c)}">
-      <div class="frame">${media(c.img, c.name)}</div><span>${esc(c.name)}</span>
+      <div class="frame">${media(c.img, c.name, false, SZ.cat)}</div><span>${esc(c.name)}</span>
     </a>`;
   const joinBlock = () => `
     <section class="pad-sm"><div class="wrap">
@@ -463,7 +484,7 @@
     const mini = $("#feature-products");
     if (fp.length >= 2) {
       mini.dataset.n = fp.length;
-      mini.innerHTML = fp.map(p => `<a href="${productUrl(p)}" class="zoom"><div class="frame">${media((p.images || [])[0], p.name)}</div><p>${esc(p.name)}</p></a>`).join("");
+      mini.innerHTML = fp.map(p => `<a href="${productUrl(p)}" class="zoom"><div class="frame">${media((p.images || [])[0], p.name, false, SZ.mini)}</div><p>${esc(p.name)}</p></a>`).join("");
     } else mini.remove();
 
     // Counts in the copy follow the catalog
@@ -531,7 +552,7 @@
 
     $("#collection").innerHTML = `
       <section class="c-hero">
-        <div class="hero-media">${c.hero ? `<img src="${esc(c.hero)}" alt="${esc(c.name)} campaign" fetchpriority="high">` : media("", `${c.name} campaign hero, 16:9`, true)}</div>
+        <div class="hero-media${phoneHero(c.hero) ? " has-mobile" : ""}">${c.hero ? `<picture>${phoneHero(c.hero) ? `<source media="(max-width: 760px)" srcset="${esc(srcsetOf(phoneHero(c.hero)))}" sizes="100vw">` : ""}<img src="${esc(c.hero)}" alt="${esc(c.name)} campaign"${sized(c.hero, "100vw")} fetchpriority="high"></picture>` : media("", `${c.name} campaign hero, 16:9`, true)}</div>
         <div class="wrap"><div class="hero-copy">
           <span class="tag rv">${esc(c.kind)}</span>
           <h1 class="rv" style="--i:1">${esc(c.name)}</h1>
@@ -549,7 +570,7 @@
       </div></section>` : ""}
 
       ${ch1 ? `<section class="pad band-paper"><div class="wrap chapter">
-        <div class="chapter-media rv"><div class="frame">${media(ch1.img, "Story image, portrait 4:5")}</div></div>
+        <div class="chapter-media rv"><div class="frame">${media(ch1.img, "Story image, portrait 4:5", false, SZ.half)}</div></div>
         <div class="chapter-copy">
           <span class="num rv">The story</span>
           <h2 class="rv" style="--i:1">${esc(ch1.title)}</h2>
@@ -577,7 +598,7 @@
     let current = "all", lastCols = 0;
     const breakHTML = flip => `
       <div class="story-break rv ${flip ? "flip" : ""}">
-        <div class="frame">${media(ch2?.img || c.cover, "Editorial image, landscape")}</div>
+        <div class="frame">${media(ch2?.img || c.cover, "Editorial image, landscape", false, SZ.half)}</div>
         <div class="quote">${ch2 && !flip ? `<h3>${esc(ch2.title)}</h3><p>${esc(ch2.text)}</p>` : `<p>${esc(c.quote || c.short)}</p><a class="link-arrow" href="about.html">Our story <i class="ph ph-arrow-right"></i></a>`}</div>
       </div>`;
     function render(cat) {
@@ -641,7 +662,7 @@
             ${k.description ? `<p class="lede rv" style="--i:2">${esc(k.description)}</p>` : ""}
             ${items.length ? `<p class="cat-stat rv" style="--i:3">${plural(items.length, "design")}${colls.length > 1 ? ` across ${plural(colls.length, "collection")}` : colls.length ? ` from ${esc(colls[0].name)}` : ""}</p>` : ""}
           </div>
-          ${k.img ? `<div class="cat-hero-media rv" style="--i:1"><div class="frame">${media(k.img, k.name)}</div></div>` : ""}
+          ${k.img ? `<div class="cat-hero-media rv" style="--i:1"><div class="frame">${media(k.img, k.name, false, SZ.half)}</div></div>` : ""}
         </div>
       </div></section>
 
@@ -705,10 +726,10 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>${c.slug ? `<a href="${cUrl}">${esc(c.name)}</a><span aria-hidden="true">/</span>` : k ? `<a href="${catUrl(k)}">${esc(k.name)}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${esc(p.name)}</span></nav>
         <div class="pdp">
           <div class="gallery${imgs.length < 2 ? " single" : ""}">
-            <div class="thumbs">${imgs.map((src, i) => `<button class="${i ? "" : "active"}" data-i="${i}" aria-label="View image ${i + 1}">${src ? `<img src="${esc(src)}" alt="">` : media("", String(i + 1))}</button>`).join("")}</div>
-            <div class="frame main-shot" id="main-shot">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.name)}, product photo" fetchpriority="high">` : media("", p.name + ", product photo 4:5")}</div>
+            <div class="thumbs">${imgs.map((src, i) => `<button class="${i ? "" : "active"}" data-i="${i}" aria-label="View image ${i + 1}">${src ? `<img src="${esc(src)}" alt=""${sized(src, "84px")}>` : media("", String(i + 1))}</button>`).join("")}</div>
+            <div class="frame main-shot" id="main-shot">${imgs[0] ? `<img src="${esc(imgs[0])}" alt="${esc(p.name)}, product photo"${sized(imgs[0], SZ.shot)} fetchpriority="high">` : media("", p.name + ", product photo 4:5")}</div>
             <div class="swipe" aria-roledescription="carousel" aria-label="${esc(p.name)} photos">
-              <div class="swipe-track" tabindex="0">${imgs.map((src, i) => `<div class="frame" role="group" aria-label="Photo ${i + 1} of ${imgs.length}">${src ? `<img src="${esc(src)}" alt="${i ? "" : esc(p.name)}"${i ? ' loading="lazy"' : ""} decoding="async">` : media("", "Product photo")}</div>`).join("")}</div>
+              <div class="swipe-track" tabindex="0">${imgs.map((src, i) => `<div class="frame" role="group" aria-label="Photo ${i + 1} of ${imgs.length}">${src ? `<img src="${esc(src)}" alt="${i ? "" : esc(p.name)}"${sized(src, "100vw")}${i ? ' loading="lazy"' : ""} decoding="async">` : media("", "Product photo")}</div>`).join("")}</div>
               ${imgs.length > 1 ? `<div class="swipe-dots" aria-hidden="true">${imgs.map((_, i) => `<span class="${i ? "" : "on"}"></span>`).join("")}</div>` : ""}
             </div>
           </div>
@@ -805,7 +826,7 @@
     const main = $("#main-shot");
     $$(".thumbs button").forEach(b => b.addEventListener("click", () => {
       $$(".thumbs button").forEach(x => x.classList.toggle("active", x === b));
-      main.innerHTML = media(imgs[b.dataset.i], p.name + ", product photo 4:5");
+      main.innerHTML = media(imgs[b.dataset.i], p.name + ", product photo 4:5", false, SZ.shot);
     }));
     main.addEventListener("mousemove", e => {
       const img = $("img", main); if (!img || reduce || !matchMedia("(hover:hover)").matches) return;
@@ -877,7 +898,7 @@
     const pio = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       pillars.forEach(x => x.classList.toggle("on", x === e.target));
-      if (pImg) pImg.innerHTML = media(e.target.dataset.img, e.target.dataset.label);
+      if (pImg) pImg.innerHTML = media(e.target.dataset.img, e.target.dataset.label, false, SZ.half);
     }), { rootMargin: "-45% 0px -45% 0px" });
     pillars.forEach(x => pio.observe(x));
 

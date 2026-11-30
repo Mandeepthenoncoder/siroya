@@ -204,6 +204,10 @@ section { position: relative; }
 .hero-media { position: absolute; inset: 0; }
 .hero-media img, .hero-media video { width: 100%; height: 100%; object-fit: cover; object-position: 68% center; }
 @media (max-width: 760px) { .hero-media img, .hero-media video { object-position: 72% center; } }
+/* A <picture> inside a banner fills it like a plain image; a portrait phone
+   photo (has-mobile) is centred instead of shifted for a wide crop */
+.hero-media > picture { position: absolute; inset: 0; display: block; }
+@media (max-width: 760px) { .hero-media.has-mobile img { object-position: 50% 50%; } }
 .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36, 26, 25, 0.5) 0%, rgba(36, 26, 25, 0.18) 40%, transparent 60%), linear-gradient(180deg, rgba(36, 26, 25, 0.35) 0%, transparent 28%, transparent 45%, rgba(36, 26, 25, 0.72) 100%); }
 .hero-copy { position: relative; padding-bottom: clamp(48px, 8vh, 96px); display: grid; gap: 20px; max-width: 760px; }
 .hero-copy .lede { color: rgba(245, 242, 236, 0.88); }
@@ -450,7 +454,7 @@ section { position: relative; }
 .swipe { display: none; }
 .swipe-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--r); }
 .swipe-track::-webkit-scrollbar { display: none; }
-.swipe-track .frame { aspect-ratio: 1; border-radius: 0; background: var(--white); scroll-snap-align: start; }
+.swipe-track .frame { aspect-ratio: 4 / 5; border-radius: 0; background: var(--white); scroll-snap-align: start; }
 .swipe-dots { display: flex; justify-content: center; gap: 6px; padding-top: 12px; }
 .swipe-dots span { width: 6px; height: 6px; border-radius: 3px; background: rgba(36, 26, 25, 0.22); transition: width .35s var(--ease), background-color .35s var(--ease); }
 .swipe-dots span.on { width: 18px; background: var(--red); }
