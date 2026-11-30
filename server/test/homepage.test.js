@@ -719,7 +719,8 @@ describe('homepage API over HTTP', () => {
     assert.deepEqual(await db.getSetting(H.KEY, null), H.defaults());
     const r = await request(port, 'GET', '/api/homepage');
     assert.equal(r.status, 200);
-    assert.equal(r.headers['cache-control'], 'no-store');
+    // Public and the same for everyone: the CDN may keep it briefly.
+    assert.match(r.headers['cache-control'], /^public, max-age=0, s-maxage=\d+, stale-while-revalidate=\d+$/);
     assert.match(r.headers['content-type'], /^application\/json/);
     assert.equal(r.headers['x-content-type-options'], 'nosniff');
     assert.equal(r.data.hero.mode, 'image');

@@ -617,7 +617,7 @@
   function load() {
     var ctl = window.AbortController ? new AbortController() : null;
     var timeout = new Promise(function (done) { setTimeout(function () { if (ctl) ctl.abort(); done(null); }, TIMEOUT); });
-    var req = fetch(API, { cache: "no-store", credentials: "same-origin", headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+    var req = fetch(API, { credentials: "same-origin", headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.ok && /json/.test(r.headers.get("content-type") || "") ? r.json() : null; })
       .then(function (d) { return d && typeof d === "object" ? d : null; }, function () { return null; });
     return Promise.race([req, timeout]);

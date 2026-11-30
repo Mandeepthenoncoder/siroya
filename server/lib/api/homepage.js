@@ -8,7 +8,7 @@
    The upload route is registered with { raw: true }: server.js must skip
    readJson for routes with that option (one line, see the integration note). */
 const crypto = require('node:crypto');
-const { HttpError, json, parseCookies, contentType } = require('../http');
+const { HttpError, json, parseCookies, contentType, publicCache } = require('../http');
 const { COOKIE } = require('../auth');
 const { createLimiter } = require('../ratelimit');
 const H = require('../homepage');
@@ -41,7 +41,7 @@ function registerHomepage(router, { db, siteDir, storage, videoLimiter, maxVideo
   const limiter = videoLimiter || createLimiter({ limit: VIDEO_UPLOADS_PER_HOUR, windowMs: 60 * 60 * 1000 });
 
   router.get('/api/homepage', async ({ req, res }) => {
-    json(req, res, 200, await H.resolveFeatured(db, await H.getHomepage(db)));
+    json(req, res, 200, await H.resolveFeatured(db, await H.getHomepage(db)), publicCache());
   });
 
   router.get('/api/admin/homepage', () => H.getHomepage(db), { auth: true });

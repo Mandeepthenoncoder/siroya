@@ -1,8 +1,9 @@
 'use strict';
-/* Public API: GET /api/catalog and POST /api/leads. */
-const { HttpError, json } = require('../http');
+/* Public API: GET /api/catalog, GET /api/gold-rate and POST /api/leads. */
+const { HttpError, json, publicCache } = require('../http');
 const { safeJson } = require('../validate');
 const { now } = require('../db');
+const { createGoldRate } = require('../goldrate');
 
 const s = v => (v === null || v === undefined ? '' : v);
 
@@ -62,8 +63,20 @@ function leadText(v) {
   return String(v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 500).trim();
 }
 
-function registerPublic(router, { db, leadLimiter }) {
-  router.get('/api/catalog', async ({ req, res }) => json(req, res, 200, await catalog(db)));
+function registerPublic(router, { db, leadLimiter, goldRate = createGoldRate({ db }) }) {
+  router.get('/api/catalog', async ({ req, res }) => json(req, res, 200, await catalog(db), publicCache()));
+
+  /* Dubai gold rate (AED per gram). The CDN keeps it for 60 s, so the feed is
+     asked about once a minute however many people are on the site. */
+  router.get('/api/gold-rate', async ({ req, res }) => {
+    let rate;
+    try {
+      rate = await goldRate.get();
+    } catch {
+      throw new HttpError(503, 'Gold rate is unavailable right now');
+    }
+    json(req, res, 200, rate, publicCache(60, 600));
+  });
 
   router.post('/api/leads', async ({ req, res, body }) => {
     const name = leadText(body.name);

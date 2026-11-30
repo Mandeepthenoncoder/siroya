@@ -51,6 +51,15 @@ function json(req, res, status, data, headers) {
   }, buf, true);
 }
 
+/* Public, identical-for-everyone responses (catalog, homepage, gold rate):
+   Vercel's CDN keeps a copy for `fresh` seconds and, after that, keeps
+   serving it while it fetches a new one in the background, so a visitor
+   never waits for a cold function or the database. Browsers always ask the
+   CDN again (max-age=0). */
+function publicCache(fresh = 60, stale = 86400) {
+  return { 'Cache-Control': `public, max-age=0, s-maxage=${fresh}, stale-while-revalidate=${stale}` };
+}
+
 function sendError(req, res, status, message, headers, data) {
   json(req, res, status, { ...(data || {}), error: message }, headers);
 }
@@ -147,6 +156,7 @@ function isHttps(req, trustProxy) {
 }
 
 module.exports = {
+  publicCache,
   HttpError, setSecurityHeaders, sendBuffer, json, sendError, contentType,
   readBody, readJson, parseCookies, clientIp, isHttps, acceptsGzip,
 };

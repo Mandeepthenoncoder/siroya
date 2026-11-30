@@ -282,6 +282,47 @@
   const WA_AVOID = "#site-footer, #cx-panels, .join, .stores";
   let waIO = null;
   function waAvoid() { if (waIO) $$(WA_AVOID).forEach(z => waIO.observe(z)); }
+  /* ---------------- Gold rate bar ----------------
+     A slim strip above the header with today's gold rate in Dubai (AED per
+     gram), from /api/gold-rate. It shows the last rate this browser saw
+     straight away, refreshes every minute while the tab is open, and removes
+     itself if no rate can be had at all. */
+  function goldBar() {
+    const head = $("#site-header");
+    if (!head || !window.fetch || location.protocol === "file:") return;
+    const KEY = "siroya.goldRate", KS = ["24k", "22k", "21k", "18k"];
+    const bar = document.createElement("div");
+    bar.className = "gold-bar";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = `<div class="wrap"><span class="gb-label"><i class="gb-dot" aria-hidden="true"></i><span class="gb-long">Gold rate in Dubai</span><span class="gb-short">Dubai gold</span></span>`
+      + KS.map(k => `<span class="gb-rate" data-k="${k}"><b>${k.toUpperCase()}</b> <span data-v>&mdash;</span></span>`).join("")
+      + `<span class="gb-unit">AED / g</span><span class="gb-time" data-time></span></div>`;
+    head.before(bar);
+    document.documentElement.classList.add("has-gold-bar");
+    const num = n => Number(n).toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const show = d => {
+      if (!d || !d.rates) return false;
+      KS.forEach(k => { const v = $(`[data-k="${k}"] [data-v]`, bar); if (v && d.rates[k]) v.textContent = num(d.rates[k]); });
+      const t = new Date(d.updated);
+      const time = isNaN(t) ? "" : t.toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit" });
+      $("[data-time]", bar).textContent = time ? `Updated ${time}` : "";
+      bar.title = `Live spot price${time ? `, updated ${time} Dubai time` : ""}. Prices in store include making charges and VAT.`;
+      bar.classList.toggle("is-stale", !!d.stale);
+      return true;
+    };
+    let had = false;
+    try { had = show(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { /* storage blocked */ }
+    const refresh = () => fetch("/api/gold-rate", { headers: { Accept: "application/json" } })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (show(d)) { had = true; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* storage blocked */ } }
+        else if (!had) throw new Error("no rate");
+      })
+      .catch(() => { if (!had) { bar.remove(); document.documentElement.classList.remove("has-gold-bar"); clearInterval(timer); } });
+    const timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+    refresh();
+  }
+
   function floatingWA() {
     if (page === "product") return; // the product page has its own sticky enquiry bar
     const a = document.createElement("a");
@@ -986,7 +1027,7 @@
     const ctl = window.AbortController ? new AbortController() : null;
     const timer = setTimeout(() => ctl && ctl.abort(), 8000);
     try {
-      const r = await fetch("/api/catalog", { cache: "no-store", headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined });
+      const r = await fetch("/api/catalog", { headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined });
       if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) return false;
       const d = await r.json();
       if (!d || !Array.isArray(d.collections) || !Array.isArray(d.products)) return false;
@@ -1029,7 +1070,7 @@
   }, true);
 
   normalise();
-  header(); footer(); floatingWA();
+  header(); goldBar(); footer(); floatingWA();
   loadCatalog().then(live => {
     if (live) { normalise(); navLists(); footer(); }
     document.documentElement.dataset.catalog = live ? "live" : "static";
