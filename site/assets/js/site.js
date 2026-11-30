@@ -979,12 +979,12 @@
 
   /* ---------------- Boot ----------------
      Header and footer render straight away from data.js. The page body waits
-     for the live catalog (Node server, /api/catalog) for up to 2.5 s, then
+     for the live catalog (Node server, /api/catalog) for up to 8 s (a cold server can take a few seconds), then
      renders; on static hosting the request fails fast and data.js is used. */
   async function loadCatalog() {
     if (!window.fetch || location.protocol === "file:") return false;
     const ctl = window.AbortController ? new AbortController() : null;
-    const timer = setTimeout(() => ctl && ctl.abort(), 2500);
+    const timer = setTimeout(() => ctl && ctl.abort(), 8000);
     try {
       const r = await fetch("/api/catalog", { cache: "no-store", headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined });
       if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) return false;
