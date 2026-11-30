@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F2EC">
+<title>Photo Compressor | Siroya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/logo/favicon.png">
+<!-- Standalone tool: photos are compressed in this browser and downloaded.
+     Nothing is sent to the server and no sign-in is needed. -->
+<style>
+:root {
+  --cream: #F5F2EC; --surface: #FFFDFA; --red: #981E1D; --wine: #6B1414;
+  --ink: #241A19; --ink-2: #5C4E4B; --line: rgba(36, 26, 25, 0.12); --field-line: #A0938E;
+  --gold: #B49151; --gold-soft: #F6EEDD; --ok: #245A2F;
+  --serif: "Cinzel", Georgia, serif; --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 10px; --r-sm: 8px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: var(--cream); color: var(--ink); font: 400 15px/1.5 var(--sans); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 16px 120px; }
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+header img { width: 120px; height: auto; }
+h1 { font: 600 1.5rem/1.2 var(--serif); margin: 0; letter-spacing: 0.02em; }
+.sub { margin: 2px 0 0; color: var(--ink-2); font-size: 0.92rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; box-shadow: 0 1px 2px rgba(36,26,25,.05), 0 6px 18px -12px rgba(36,26,25,.18); }
+.settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 16px; margin-bottom: 16px; }
+label { display: grid; gap: 6px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+select, input[type=range] { font: 400 0.95rem var(--sans); color: var(--ink); }
+select { min-height: 42px; padding: 0 10px; border: 1px solid var(--field-line); border-radius: var(--r-sm); background: #fff; }
+input[type=range] { accent-color: var(--red); min-height: 42px; }
+.q-val { font-weight: 700; color: var(--red); letter-spacing: 0; }
+.drop { display: grid; place-items: center; gap: 10px; text-align: center; padding: 42px 16px; border: 2px dashed var(--field-line); border-radius: var(--r); background: var(--surface); transition: border-color .15s, background .15s; }
+.drop.over, body.over .drop { border-color: var(--red); background: #FBF3F1; }
+.drop strong { font-size: 1.1rem; }
+.drop p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: var(--r-sm); border: 1px solid transparent; font: 600 0.9rem var(--sans); cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--wine); }
+.btn-secondary { background: #fff; color: var(--ink); border-color: var(--field-line); }
+.btn-secondary:hover { border-color: var(--ink); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
+.thumb { width: 72px; height: 72px; border-radius: var(--r-sm); background: var(--gold-soft); object-fit: cover; display: block; }
+.info { min-width: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.meta { color: var(--ink-2); font-size: 0.85rem; }
+.row-kind { display: block; margin-top: 6px; min-height: 36px; font-size: 0.85rem; }
+.saved { color: var(--ok); font-weight: 600; }
+.err { color: var(--red); font-size: 0.85rem; font-weight: 600; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.icon-btn { min-width: 42px; padding: 0 12px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,253,250,.96); border-top: 1px solid var(--line); backdrop-filter: blur(6px); }
+.bar .in { max-width: 980px; margin: 0 auto; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bar .total { flex: 1 1 200px; font-size: 0.9rem; color: var(--ink-2); }
+.bar .total b { color: var(--ink); }
+.note { margin: 14px 0 0; font-size: 0.85rem; color: var(--ink-2); }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 56px 1fr; }
+  .thumb { width: 56px; height: 56px; }
+  .acts { grid-column: 1 / -1; justify-content: stretch; }
+  .acts .btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <img src="../assets/img/logo/siroya-red.png" alt="Siroya Jewellers" width="120" height="46">
+    <div>
+      <h1>Photo compressor</h1>
+      <p class="sub">Photos are compressed on this computer and downloaded. Nothing is uploaded.</p>
+    </div>
+  </header>
+
+  <section class="card settings" aria-label="Settings">
+    <label>Collection
+      <select id="coll"><option value="">None, keep file names</option></select>
+    </label>
+    <label>Type for new photos
+      <select id="kind">
+        <option value="hero">Hero (16:9 banner)</option>
+        <option value="cover">Cover (3:4 card)</option>
+        <option value="story">Story (4:5)</option>
+        <option value="detail">Detail (editorial break)</option>
+        <option value="product">Product (4:5)</option>
+      </select>
+    </label>
+    <label>Longest side
+      <select id="edge">
+        <option value="1200">1200 px</option>
+        <option value="1600">1600 px</option>
+        <option value="2000" selected>2000 px (admin default)</option>
+        <option value="2400">2400 px (hero banners)</option>
+        <option value="0">Keep original size</option>
+      </select>
+    </label>
+    <label>Quality <span class="q-val" id="qv">85</span>
+      <input type="range" id="q" min="50" max="95" step="1" value="85" aria-describedby="qv">
+    </label>
+    <label>Format
+      <select id="fmt">
+        <option value="image/jpeg">JPEG (works everywhere)</option>
+        <option value="image/webp">WebP (smaller)</option>
+      </select>
+    </label>
+  </section>
+
+  <div class="drop" id="drop">
+    <strong>Drag photos here</strong>
+    <p>JPG, PNG, WebP or HEIC (HEIC opens in Safari only). Changing a setting re-compresses every photo.</p>
+    <button type="button" class="btn btn-primary" id="pick">Choose photos</button>
+    <input type="file" id="files" accept="image/*" multiple hidden>
+  </div>
+
+  <ul class="list" id="list" aria-live="polite"></ul>
+  <p class="note" id="note" hidden>With a collection picked, files are named like <code>sanskriti-hero.jpg</code>, matching the site's image folders.</p>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <span class="total" id="total"></span>
+    <button type="button" class="btn btn-secondary" id="clear">Clear</button>
+    <button type="button" class="btn btn-primary" id="zip">Download all (ZIP)</button>
+  </div>
+</div>
+
+<script src="compress.js"></script>
+</body>
+</html>
