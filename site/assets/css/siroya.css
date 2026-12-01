@@ -1017,27 +1017,26 @@ p, .lede { text-wrap: pretty; }
 
 /* ---------- Photo placement: the words never sit on the jewellery ----------
    Full-screen photos (homepage banner, collection banners). Wide screens: the
-   photo fills the right of the screen and the words sit on a dark panel to
-   its left. Phones and upright tablets: the photo on top, the words below.
-   A homepage banner set to "centre" in the admin keeps the full-bleed look.
-   hero.css and collections.css apply the same layout to the slideshow and
-   the collections showcase. */
+   banner fills the width; each desktop banner is built with the jewellery on
+   the right and soft background on the left, where the words sit. Phones and
+   upright screens: the photo on top, the words below it. A homepage banner
+   set to "centre" in the admin keeps its own look. hero.css and
+   collections.css apply the same rules to the slideshow and the showcase. */
 :root { --split-bg: #1b0e0d; --split-at: 42%; --stack-h: min(56svh, 128vw); }
-@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
-  .hero:not([data-align="center"]), .c-hero { background: var(--split-bg); align-items: center; }
-  .hero:not([data-align="center"]) .hero-media, .c-hero .hero-media { left: var(--split-at); overflow: hidden; }
-  .hero:not([data-align="center"]) .hero-media img, .c-hero .hero-media img { object-position: 50% 50%; }
+@media (min-width: 761px) and (min-aspect-ratio: 13/10) {
+  .hero:not([data-align="center"]), .c-hero { align-items: center; }
+  .hero:not([data-align="center"]) .hero-media img, .c-hero .hero-media img { object-position: 78% 50%; }
   .hero:not([data-align="center"]) .hero-media::after, .c-hero .hero-media::after {
     background:
-      linear-gradient(90deg, var(--split-bg) 0%, rgba(27, 14, 13, 0.55) 8%, rgba(27, 14, 13, 0) 24%),
-      linear-gradient(180deg, rgba(27, 14, 13, 0.5) 0%, rgba(27, 14, 13, 0) 18%),
-      linear-gradient(0deg, rgba(27, 14, 13, 0.45) 0%, rgba(27, 14, 13, 0) 16%);
+      linear-gradient(90deg, rgba(27, 14, 13, 0.66) 0%, rgba(27, 14, 13, 0.42) 26%, rgba(27, 14, 13, 0) 50%),
+      linear-gradient(180deg, rgba(27, 14, 13, 0.45) 0%, rgba(27, 14, 13, 0) 20%),
+      linear-gradient(0deg, rgba(27, 14, 13, 0.4) 0%, rgba(27, 14, 13, 0) 18%);
   }
-  .hero:not([data-align="center"]) .hero-copy, .c-hero .hero-copy { max-width: min(calc(var(--split-at) - var(--gutter) - 24px), 560px); padding-top: calc(var(--nav-h) + 24px); }
-  .hero:not([data-align="center"]) h1, .hero:not([data-align="center"]) .hero-title, .c-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.6rem); }
-  .hero:not([data-align="center"]) h1, .hero:not([data-align="center"]) .hero-copy .lede, .c-hero h1, .c-hero .lede { text-shadow: none; }
+  .hero:not([data-align="center"]) .hero-copy, .c-hero .hero-copy { max-width: min(40vw, 580px); padding-top: calc(var(--nav-h) + 24px); }
+  .hero:not([data-align="center"]) h1, .hero:not([data-align="center"]) .hero-title, .c-hero h1 { font-size: clamp(2.3rem, 3.8vw, 4rem); }
 }
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+@media (max-width: 760px), (max-aspect-ratio: 13/10) {
+  .hero:not([data-align="center"]) .hero-media:not(.has-mobile) img, .c-hero .hero-media:not(.has-mobile) img { object-position: 78% 50%; }
   .hero:not([data-align="center"]), .c-hero { background: var(--split-bg); flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; }
   .hero:not([data-align="center"]) > .hero-media, .c-hero > .hero-media { position: relative; inset: auto; flex: none; height: var(--stack-h); overflow: hidden; }
   .hero:not([data-align="center"]) > .hero-media.hero-old { position: absolute; inset: 0 0 auto 0; }
@@ -1049,8 +1048,12 @@ p, .lede { text-wrap: pretty; }
 }
 
 /* ---------- Footer: Company / Collections / Customer Services / Stores / Connect / Legal ---------- */
-.foot-grid.foot-grid-6 { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); }
-.foot-grid-6 .foot-brand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+@media (min-width: 1101px) {
+  .foot-grid.foot-grid-6 { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 761px) {
+  .foot-grid-6 .foot-brand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+}
 .foot-grid-6 .foot-brand p { max-width: 60ch; }
 .foot-addr { font-size: 0.82rem; line-height: 1.5; color: rgba(245, 242, 236, 0.62); }
 .foot-grid-6 .foot-h { white-space: normal; }
