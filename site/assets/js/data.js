@@ -15,7 +15,8 @@ window.SIROYA = {
       "instagram": "",
       "facebook": "",
       "youtube": ""
-    }
+    },
+    "leadEndpoint": "/api/leads"
   },
   "categories": [
     {
@@ -69,27 +70,119 @@ window.SIROYA = {
   ],
   "collections": [
     {
-      "slug": "haveli",
-      "name": "Haveli",
-      "kind": "Polki Jewellery",
-      "short": "The polki of your dreams.",
-      "intro": "Haveli brings polki into the light of old Rajasthani courtyards. Uncut diamonds with emeralds and rubies, set in gold for weddings and the celebrations around them.",
-      "hero": "assets/img/collections/haveli-hero-2026.jpg",
-      "cover": "assets/img/collections/haveli-cover-2026.jpg",
+      "slug": "sanskriti",
+      "name": "Sanskriti",
+      "kind": "Temple Jewellery",
+      "short": "Temple jewellery for weddings, festivals and family celebrations.",
+      "intro": "Sanskriti carries the craft of South Indian temple jewellery forward. Deities, lotus motifs and gold worked by hand, made to be worn on the days your family will remember.",
+      "hero": "assets/img/collections/sanskriti-hero-2026.jpg",
+      "cover": "assets/img/collections/sanskriti-cover-2026.jpg",
       "chapters": [
         {
-          "title": "Uncut, and full of light",
-          "text": "Polki keeps the diamond close to how it was found, so every piece catches soft light in its own way.",
-          "img": "assets/img/collections/haveli-story-2026.jpg"
+          "title": "Carved from devotion",
+          "text": "Each motif traces back to temple architecture: the lotus, the peacock, the goddess Lakshmi. Our karigars keep these forms true to their origin.",
+          "img": "assets/img/collections/sanskriti-story-2026.jpg"
         },
         {
-          "title": "Made for the wedding season",
-          "text": "Chokers, long haars, chandbalis, kadas and rings, chosen to be worn together or on their own.",
-          "img": "assets/img/collections/haveli-detail-2026.jpg"
+          "title": "Made for the mandap",
+          "text": "Long haarams, layered necklaces and kasu malai, chosen with care for the bride and for every woman of the family beside her.",
+          "img": "assets/img/collections/sanskriti-detail-2026.jpg"
         }
       ],
-      "quote": "The polki of your dreams.",
+      "quote": "Traditions carried forward, one generation to the next.",
       "sort": 0
+    },
+    {
+      "slug": "sanskriti-featherlight",
+      "name": "Sanskriti Featherlight",
+      "kind": "Lightweight Temple Jewellery",
+      "short": "Temple jewellery, made light enough for every day.",
+      "intro": "Sanskriti Featherlight carries the temple motifs of Sanskriti into lighter pieces that are easy to wear from morning to evening. New designs are arriving in our stores; ask our team what is available today.",
+      "hero": "assets/img/collections/sanskriti-featherlight-hero-2026.jpg",
+      "cover": "assets/img/collections/sanskriti-featherlight-cover-2026.jpg",
+      "chapters": [
+        {
+          "title": "Light to wear",
+          "text": "The goddess, the peacock and the lotus, crafted lighter so they can be worn every day.",
+          "img": "assets/img/collections/sanskriti-featherlight-story-2026.jpg"
+        },
+        {
+          "title": "Made for every day",
+          "text": "Studs, jhumkas and slim kadas that move easily from work to family celebrations.",
+          "img": "assets/img/collections/sanskriti-featherlight-detail-2026.jpg"
+        }
+      ],
+      "quote": "Tradition, made light.",
+      "sort": 1
+    },
+    {
+      "slug": "sanskriti-heritage",
+      "name": "Sanskriti Heritage",
+      "kind": "Heritage-Inspired Temple Jewellery",
+      "short": "Traditions carried forward through generations.",
+      "intro": "A collection inspired by the grandeur of Indian temple jewellery, celebrating traditions carried forward through generations.",
+      "hero": "assets/img/collections/sanskriti-heritage-hero-2026.jpg",
+      "cover": "assets/img/collections/sanskriti-heritage-cover-2026.jpg",
+      "chapters": [
+        {
+          "title": "Inspired by the temple",
+          "text": "Grand necklaces and statement pieces shaped by the temple jewellery of South India.",
+          "img": "assets/img/collections/sanskriti-heritage-story-2026.jpg"
+        },
+        {
+          "title": "Carried forward",
+          "text": "Designs made to be passed down, for the weddings and festivals your family will remember.",
+          "img": "assets/img/collections/sanskriti-heritage-detail-2026.jpg"
+        }
+      ],
+      "quote": "Traditions carried forward.",
+      "sort": 2
+    },
+    {
+      "slug": "rangmahal",
+      "name": "Rangmahal",
+      "kind": "Precious Stone Jewellery",
+      "short": "Rubies, emeralds and sapphires, set in gold.",
+      "intro": "Rangmahal means palace of colour. Rubies, emeralds and sapphires, selected for depth of colour and set in gold with the confidence of decades of design expertise.",
+      "hero": "assets/img/collections/rangmahal-hero-2026.jpg",
+      "cover": "assets/img/collections/rangmahal-cover-2026.jpg",
+      "chapters": [
+        {
+          "title": "Colour, chosen with care",
+          "text": "Every stone is selected for its colour first. Deep pigeon-blood reds, forest emeralds, cornflower sapphires.",
+          "img": "assets/img/collections/rangmahal-story-2026.jpg"
+        },
+        {
+          "title": "From the royal courts",
+          "text": "Polki-inspired settings and Mughal motifs, reworked for celebrations today.",
+          "img": "assets/img/collections/rangmahal-detail-2026.jpg"
+        }
+      ],
+      "quote": "Jewellery that connects generations.",
+      "sort": 3
+    },
+    {
+      "slug": "carnival",
+      "name": "Carnival",
+      "kind": "Colourstone Jewellery",
+      "short": "Made for every shade of you.",
+      "intro": "Carnival is coloured stone jewellery, a celebration in every colour. Emeralds, rubies and pearls set in gold, made to be worn and enjoyed.",
+      "hero": "assets/img/collections/carnival-hero-2026.jpg",
+      "cover": "assets/img/collections/carnival-cover-2026.jpg",
+      "chapters": [
+        {
+          "title": "A celebration in every colour",
+          "text": "Greens, reds and soft pinks come together in necklaces made for festive days.",
+          "img": "assets/img/collections/carnival-story-2026.jpg"
+        },
+        {
+          "title": "Made for every shade of you",
+          "text": "From delicate pendants to full sets, there is a Carnival piece for every mood.",
+          "img": "assets/img/collections/carnival-detail-2026.jpg"
+        }
+      ],
+      "quote": "A celebration in every colour.",
+      "sort": 4
     },
     {
       "slug": "sitara",
@@ -112,7 +205,30 @@ window.SIROYA = {
         }
       ],
       "quote": "The star of every celebration.",
-      "sort": 1
+      "sort": 5
+    },
+    {
+      "slug": "haveli",
+      "name": "Haveli",
+      "kind": "The Polki Collection",
+      "short": "The polki of your dreams.",
+      "intro": "Haveli brings polki into the light of old Rajasthani courtyards. Uncut diamonds with emeralds and rubies, set in gold for weddings and the celebrations around them.",
+      "hero": "assets/img/collections/haveli-hero-2026.jpg",
+      "cover": "assets/img/collections/haveli-cover-2026.jpg",
+      "chapters": [
+        {
+          "title": "Uncut, and full of light",
+          "text": "Polki keeps the diamond close to how it was found, so every piece catches soft light in its own way.",
+          "img": "assets/img/collections/haveli-story-2026.jpg"
+        },
+        {
+          "title": "Made for the wedding season",
+          "text": "Chokers, long haars, chandbalis, kadas and rings, chosen to be worn together or on their own.",
+          "img": "assets/img/collections/haveli-detail-2026.jpg"
+        }
+      ],
+      "quote": "The polki of your dreams.",
+      "sort": 6
     },
     {
       "slug": "mehfil",
@@ -135,76 +251,30 @@ window.SIROYA = {
         }
       ],
       "quote": "Made for the spotlight.",
-      "sort": 2
+      "sort": 7
     },
     {
-      "slug": "carnival",
-      "name": "Carnival",
-      "kind": "Coloured Stone Jewellery",
-      "short": "Made for every shade of you.",
-      "intro": "Carnival is coloured stone jewellery, a celebration in every colour. Emeralds, rubies and pearls set in gold, made to be worn and enjoyed.",
-      "hero": "assets/img/collections/carnival-hero-2026.jpg",
-      "cover": "assets/img/collections/carnival-cover-2026.jpg",
+      "slug": "evermore",
+      "name": "Evermore",
+      "kind": "Lab-Grown Diamond Jewellery",
+      "short": "Lab grown diamonds, crafted for today.",
+      "intro": "Evermore offers the brilliance of diamond with a modern choice. Lab grown diamonds in designs made for the way you dress every day.",
+      "hero": "assets/img/collections/evermore-hero-2026.jpg",
+      "cover": "assets/img/collections/evermore-cover-2026.jpg",
       "chapters": [
         {
-          "title": "A celebration in every colour",
-          "text": "Greens, reds and soft pinks come together in necklaces made for festive days.",
-          "img": "assets/img/collections/carnival-story-2026.jpg"
+          "title": "A modern choice",
+          "text": "Physically and chemically diamond, grown with care and set in contemporary designs.",
+          "img": "assets/img/collections/evermore-story-2026.jpg"
         },
         {
-          "title": "Made for every shade of you",
-          "text": "From delicate pendants to full sets, there is a Carnival piece for every mood.",
-          "img": "assets/img/collections/carnival-detail-2026.jpg"
+          "title": "Everyday brilliance",
+          "text": "Rings, tennis bracelets and studs made to be worn often, not saved for once a year.",
+          "img": "assets/img/collections/evermore-detail-2026.jpg"
         }
       ],
-      "quote": "A celebration in every colour.",
-      "sort": 3
-    },
-    {
-      "slug": "sanskriti",
-      "name": "Sanskriti",
-      "kind": "Temple Jewellery",
-      "short": "Temple jewellery for weddings, festivals and family celebrations.",
-      "intro": "Sanskriti carries the craft of South Indian temple jewellery forward. Deities, lotus motifs and gold worked by hand, made to be worn on the days your family will remember.",
-      "hero": "assets/img/collections/sanskriti-hero-2026.jpg",
-      "cover": "assets/img/collections/sanskriti-cover-2026.jpg",
-      "chapters": [
-        {
-          "title": "Carved from devotion",
-          "text": "Each motif traces back to temple architecture: the lotus, the peacock, the goddess Lakshmi. Our karigars keep these forms true to their origin.",
-          "img": "assets/img/collections/sanskriti-story-2026.jpg"
-        },
-        {
-          "title": "Made for the mandap",
-          "text": "Long haarams, layered necklaces and kasu malai, chosen with care for the bride and for every woman of the family beside her.",
-          "img": "assets/img/collections/sanskriti-detail-2026.jpg"
-        }
-      ],
-      "quote": "Traditions carried forward, one generation to the next.",
-      "sort": 4
-    },
-    {
-      "slug": "nexa",
-      "name": "Nexa",
-      "kind": "18K Lightweight Jewellery",
-      "short": "18K gold, lightweight and made for every day.",
-      "intro": "Nexa is 18K gold designed for daily wear. Light on the skin, easy to layer and right for the office, the weekend and everything between.",
-      "hero": "assets/img/collections/nexa-hero-2026.jpg",
-      "cover": "assets/img/collections/nexa-cover-2026.jpg",
-      "chapters": [
-        {
-          "title": "Light by design",
-          "text": "Clean lines and lightweight construction, made to be worn from morning to evening.",
-          "img": "assets/img/collections/nexa-story-2026.jpg"
-        },
-        {
-          "title": "Made to layer",
-          "text": "Fine chains, huggies and stackable rings that work together.",
-          "img": "assets/img/collections/nexa-detail-2026.jpg"
-        }
-      ],
-      "quote": "Crafted for today.",
-      "sort": 5
+      "quote": "Rooted in heritage. Inspired by the future.",
+      "sort": 8
     }
   ],
   "products": [],
