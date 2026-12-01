@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Rate in Dubai Today: 24K, 22K, 21K, 18K &amp; Platinum | Siroya Jewellers</title>
+<meta name="description" content="Today's gold rate in Dubai per gram in AED for 24K, 22K, 21K and 18K gold, plus platinum. Updated every minute, with price history and free gold price alerts from Siroya Jewellers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gold Rate in Dubai Today | Siroya Jewellers">
+<meta property="og:description" content="24K, 22K, 21K, 18K gold and platinum prices per gram in AED, updated every minute, with history and price alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="assets/css/siroya.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/gold-rate.css">
+<link rel="icon" href="assets/img/logo/favicon.png">
+</head>
+<body data-page="gold-rate">
+<header class="site-header" id="site-header"></header>
+
+<main id="gold-rate" class="gr">
+  <!-- Today's rates: cards are filled in by gold-rate.js from /api/gold-rate -->
+  <section class="gr-intro" aria-labelledby="gr-title">
+    <div class="wrap">
+      <div class="gr-head">
+        <span class="eyebrow">Live from Dubai</span>
+        <h1 id="gr-title">Gold rate in Dubai today</h1>
+        <p class="lede">Today's gold and platinum prices per gram in UAE dirhams, refreshed every minute.</p>
+        <p class="gr-status" id="gr-status" aria-live="polite"><span class="gr-live" aria-hidden="true"></span><span data-status>Loading today's rates…</span></p>
+      </div>
+
+      <div class="gr-cards" id="gr-cards" aria-busy="true">
+        <article class="gr-card is-main" data-k="24k">
+          <header class="gr-card-h"><h2 class="gr-k">24K <small class="gr-kw">gold</small></h2><span class="gr-purity">99.9% pure</span></header>
+          <p class="gr-price"><span class="gr-cur">AED</span> <span data-v>&ndash;</span> <span class="gr-unit">per gram</span></p>
+          <p class="gr-ch" data-ch></p>
+          <dl class="gr-more"><div><dt>10 grams</dt><dd data-g10>&ndash;</dd></div><div><dt>1 tola</dt><dd data-tola>&ndash;</dd></div></dl>
+        </article>
+        <article class="gr-card" data-k="22k">
+          <header class="gr-card-h"><h2 class="gr-k">22K <small class="gr-kw">gold</small></h2><span class="gr-purity">91.6%</span></header>
+          <p class="gr-price"><span class="gr-cur">AED</span> <span data-v>&ndash;</span> <span class="gr-unit">per gram</span></p>
+          <p class="gr-ch" data-ch></p>
+          <dl class="gr-more"><div><dt>10 grams</dt><dd data-g10>&ndash;</dd></div><div><dt>1 tola</dt><dd data-tola>&ndash;</dd></div></dl>
+        </article>
+        <article class="gr-card" data-k="21k">
+          <header class="gr-card-h"><h2 class="gr-k">21K <small class="gr-kw">gold</small></h2><span class="gr-purity">87.5%</span></header>
+          <p class="gr-price"><span class="gr-cur">AED</span> <span data-v>&ndash;</span> <span class="gr-unit">per gram</span></p>
+          <p class="gr-ch" data-ch></p>
+          <dl class="gr-more"><div><dt>10 grams</dt><dd data-g10>&ndash;</dd></div><div><dt>1 tola</dt><dd data-tola>&ndash;</dd></div></dl>
+        </article>
+        <article class="gr-card" data-k="18k">
+          <header class="gr-card-h"><h2 class="gr-k">18K <small class="gr-kw">gold</small></h2><span class="gr-purity">75%</span></header>
+          <p class="gr-price"><span class="gr-cur">AED</span> <span data-v>&ndash;</span> <span class="gr-unit">per gram</span></p>
+          <p class="gr-ch" data-ch></p>
+          <dl class="gr-more"><div><dt>10 grams</dt><dd data-g10>&ndash;</dd></div><div><dt>1 tola</dt><dd data-tola>&ndash;</dd></div></dl>
+        </article>
+        <article class="gr-card is-pt" data-k="platinum">
+          <header class="gr-card-h"><h2 class="gr-k">Platinum</h2><span class="gr-purity">Pure</span></header>
+          <p class="gr-price"><span class="gr-cur">AED</span> <span data-v>&ndash;</span> <span class="gr-unit">per gram</span></p>
+          <p class="gr-ch" data-ch></p>
+          <dl class="gr-more"><div><dt>10 grams</dt><dd data-g10>&ndash;</dd></div><div><dt>1 tola</dt><dd data-tola>&ndash;</dd></div></dl>
+        </article>
+      </div>
+
+      <p class="gr-source" id="gr-source">Live international spot price converted at AED 3.6725 per USD. Prices in our stores include making charges and VAT.</p>
+    </div>
+  </section>
+
+  <!-- History chart: inline SVG drawn by gold-rate.js from /api/gold-rate/history -->
+  <section class="gr-hist pad-sm" aria-labelledby="gr-hist-title">
+    <div class="wrap">
+      <div class="gr-hist-head">
+        <div>
+          <span class="eyebrow">Price history</span>
+          <h2 id="gr-hist-title">How the rate has moved</h2>
+        </div>
+        <div class="gr-controls">
+          <div class="gr-seg" role="group" aria-label="Metal" id="gr-metal">
+            <button type="button" data-metal="24k" aria-pressed="true">24K</button>
+            <button type="button" data-metal="22k" aria-pressed="false">22K</button>
+            <button type="button" data-metal="21k" aria-pressed="false">21K</button>
+            <button type="button" data-metal="18k" aria-pressed="false">18K</button>
+            <button type="button" data-metal="platinum" aria-pressed="false">Platinum</button>
+          </div>
+          <div class="gr-seg" role="group" aria-label="Period" id="gr-range">
+            <button type="button" data-days="30" aria-pressed="true">30 days</button>
+            <button type="button" data-days="90" aria-pressed="false">90 days</button>
+            <button type="button" data-days="365" aria-pressed="false">1 year</button>
+          </div>
+        </div>
+      </div>
+      <figure class="gr-chart" id="gr-chart">
+        <div class="gr-plot" id="gr-plot" aria-busy="true"></div>
+        <figcaption class="gr-chart-cap" id="gr-chart-cap">One rate a day, in AED per gram.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Price alert sign-up: POST /api/gold-alerts. The team follows up by hand. -->
+  <section class="gr-alert pad-sm" id="alert" aria-labelledby="gr-alert-title">
+    <div class="wrap gr-alert-grid">
+      <div class="gr-alert-copy">
+        <span class="eyebrow">Gold price alert</span>
+        <h2 id="gr-alert-title">Tell me when gold reaches my price</h2>
+        <p class="lede">Planning a wedding set or a gift? Choose a metal and the price you are waiting for, and our team will contact you when today's rate reaches it.</p>
+        <ul class="gr-points">
+          <li><i class="ph ph-user-circle" aria-hidden="true"></i>A real person from our team gets in touch, on WhatsApp, SMS or email, as you prefer.</li>
+          <li><i class="ph ph-shield-check" aria-hidden="true"></i>Your details are used only for this alert, and removed whenever you ask.</li>
+          <li><i class="ph ph-hand-coins" aria-hidden="true"></i>Free, with no obligation to buy.</li>
+        </ul>
+      </div>
+
+      <div class="gr-form-card" id="gr-form-card">
+        <form class="gr-form" id="gr-form" novalidate>
+          <div class="gr-row">
+            <div class="field gr-field">
+              <label for="ga-name">Your name</label>
+              <input id="ga-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="ga-name-err">
+              <span class="err" id="ga-name-err" role="alert"></span>
+            </div>
+            <div class="field gr-field">
+              <label for="ga-mobile">Mobile number</label>
+              <input id="ga-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+971 50 123 4567" required aria-describedby="ga-mobile-err">
+              <span class="err" id="ga-mobile-err" role="alert"></span>
+            </div>
+          </div>
+          <div class="field gr-field">
+            <label for="ga-email">Email <span class="gr-opt">(optional)</span></label>
+            <input id="ga-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" aria-describedby="ga-email-err">
+            <span class="err" id="ga-email-err" role="alert"></span>
+          </div>
+          <div class="gr-row">
+            <div class="field gr-field">
+              <label for="ga-metal">Metal</label>
+              <select id="ga-metal" name="metal" aria-describedby="ga-metal-err">
+                <option value="24k">24K gold</option>
+                <option value="22k" selected>22K gold</option>
+                <option value="21k">21K gold</option>
+                <option value="18k">18K gold</option>
+                <option value="platinum">Platinum</option>
+              </select>
+              <span class="err" id="ga-metal-err" role="alert"></span>
+            </div>
+            <div class="field gr-field">
+              <label for="ga-target">Target price, AED per gram</label>
+              <input id="ga-target" name="target" type="text" inputmode="decimal" autocomplete="off" maxlength="10" required aria-describedby="ga-target-hint ga-target-err">
+              <span class="gr-hint" id="ga-target-hint"></span>
+              <span class="err" id="ga-target-err" role="alert"></span>
+            </div>
+          </div>
+          <fieldset class="gr-choice">
+            <legend>Alert me when the price is</legend>
+            <label><input type="radio" name="direction" value="below" checked><span>At or below my price</span></label>
+            <label><input type="radio" name="direction" value="above"><span>At or above my price</span></label>
+          </fieldset>
+          <fieldset class="gr-choice" aria-describedby="ga-channel-err">
+            <legend>Contact me by</legend>
+            <label><input type="radio" name="channel" value="whatsapp" checked><span><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</span></label>
+            <label><input type="radio" name="channel" value="sms"><span><i class="ph ph-chat-text" aria-hidden="true"></i>SMS</span></label>
+            <label><input type="radio" name="channel" value="email"><span><i class="ph ph-envelope-simple" aria-hidden="true"></i>Email</span></label>
+            <span class="err gr-err" id="ga-channel-err" role="alert"></span>
+          </fieldset>
+          <div class="gr-hp" aria-hidden="true">
+            <label for="ga-website">Leave this empty</label>
+            <input id="ga-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="gr-consent">
+            <label class="gr-check">
+              <input id="ga-consent" name="consent" type="checkbox" required aria-describedby="ga-consent-err">
+              <span id="ga-consent-text">I agree that Siroya Jewellers may contact me on my chosen channel about this price alert, and may keep these details for that purpose until I ask for them to be removed.</span>
+            </label>
+            <p class="gr-fine">Read our <a href="privacy-policy.html">privacy policy</a>. Alerts are sent by our team, not automatically, so please allow a little time.</p>
+            <span class="err gr-err" id="ga-consent-err" role="alert"></span>
+          </div>
+          <p class="gr-form-err" id="ga-form-err" role="alert" hidden></p>
+          <button type="submit" class="btn btn-red gr-submit"><i class="ph ph-bell-ringing" aria-hidden="true"></i><span data-label>Set my alert</span></button>
+        </form>
+        <div class="gr-done" id="gr-done" hidden tabindex="-1">
+          <i class="ph ph-check-circle" aria-hidden="true"></i>
+          <h3>Your alert is set</h3>
+          <p data-done-text></p>
+          <button type="button" class="btn btn-line" id="gr-again">Set another alert</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions people search for -->
+  <section class="gr-faq pad-sm" aria-labelledby="gr-faq-title">
+    <div class="wrap gr-faq-wrap">
+      <h2 id="gr-faq-title">Gold rates in Dubai, explained</h2>
+      <details>
+        <summary>How is the gold rate in Dubai worked out?</summary>
+        <p>Gold is priced worldwide in US dollars per troy ounce. The UAE dirham is pegged to the dollar at AED 3.6725, so the Dubai rate per gram is that international price converted to dirhams and divided by 31.1035 grams. 22K, 21K and 18K are priced by their gold content: 22 parts in 24, 21 in 24 and 18 in 24.</p>
+      </details>
+      <details>
+        <summary>Why is a piece of jewellery priced higher than the rate?</summary>
+        <p>The rate is for the metal alone. A finished piece also includes making charges for the craftsmanship, any stones, and 5% VAT. Ask us for the full price of any design and we will break it down for you.</p>
+      </details>
+      <details>
+        <summary>What is a tola?</summary>
+        <p>A tola is a traditional unit of weight used across the Gulf and South Asia for gold. One tola is 11.66 grams. Gold bars of 10 tola are popular in Dubai.</p>
+      </details>
+      <details>
+        <summary>Which karat should I choose?</summary>
+        <p>24K is the purest gold and is mostly bought as coins and bars. 22K and 21K are the classic choices for Indian and Arabic jewellery, with a rich colour and good strength. 18K is harder, so it is used for diamond and gemstone settings.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="gr-cta band-red" aria-labelledby="gr-cta-title">
+    <div class="wrap gr-cta-wrap">
+      <div>
+        <span class="eyebrow">Siroya Jewellers, Dubai</span>
+        <h2 id="gr-cta-title">See today's designs in person</h2>
+        <p>Ask us for the price of any design at today's rate, or book a visit to one of our stores in Dubai.</p>
+      </div>
+      <div class="gr-cta-btns">
+        <a class="btn btn-gold" id="gr-wa" href="https://wa.me/971565006398?text=Hello%20Siroya%20Jewellers%2C%20I%20saw%20today%27s%20gold%20rate%20on%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" data-wa="gold-rate"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Ask on WhatsApp</a>
+        <a class="btn btn-line" href="contact.html#stores"><i class="ph ph-map-pin" aria-hidden="true"></i>Visit a store</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/track.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/gold-rate.js"></script>
+</body>
+</html>

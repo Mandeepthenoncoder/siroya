@@ -166,3 +166,35 @@ html.intro-active .hero .hero-bar { opacity: 0; }
   .hero .hero-slide > .hero-media, .hero .hero-slide.is-active > .hero-media, .hero .hero-slide-copy { transition: none !important; }
   .hero .hero-zoom { transform: none !important; }
 }
+
+/* ---------- Photo placement (see siroya.css): words never on the jewellery ----------
+   Wide screens: each slide's photo fills the right of the banner, the copy
+   sits on the dark panel to its left. Phones and upright tablets: the photo
+   on top, the copy below it. A banner set to "centre" keeps the full bleed. */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .hero:not([data-align="center"]) .hero-slide { align-items: center; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-slide .hero-media::after {
+    background:
+      linear-gradient(90deg, var(--split-bg) 0%, rgba(27, 14, 13, 0.55) 8%, rgba(27, 14, 13, 0) 24%),
+      linear-gradient(180deg, rgba(27, 14, 13, 0.5) 0%, rgba(27, 14, 13, 0) 18%),
+      linear-gradient(0deg, rgba(27, 14, 13, 0.45) 0%, rgba(27, 14, 13, 0) 16%);
+  }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-media[data-focus] img,
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-media[data-focus] video { object-position: 50% 50%; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-copy::before { display: none; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-title, .hero[data-hero-mode]:not([data-align="center"]) .hero-copy .lede,
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-eyebrow { text-shadow: none; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-eyebrow { color: var(--gold-2); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero:not([data-align="center"]) .hero-slide { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .hero:not([data-align="center"]) .hero-slide > .hero-media { position: relative; inset: auto; flex: none; height: var(--stack-h); overflow: hidden; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-slide .hero-media::after {
+    background: linear-gradient(180deg, rgba(27, 14, 13, 0.5) 0%, rgba(27, 14, 13, 0) 20%, rgba(27, 14, 13, 0) 78%, var(--split-bg) 100%);
+  }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-copy::before { display: none; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-title, .hero[data-hero-mode]:not([data-align="center"]) .hero-copy .lede,
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-eyebrow { text-shadow: none; }
+  .hero[data-hero-mode]:not([data-align="center"]) .hero-eyebrow { color: var(--gold-2); }
+  .hero:not([data-align="center"]) .hero-copy { padding-top: 6px; }
+}

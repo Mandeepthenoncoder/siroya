@@ -45,6 +45,35 @@
   const setMeta = text => { const m = $('meta[name="description"]'); if (m) m.setAttribute("content", text.replace(/\s+/g, " ").trim()); };
   // All categories in admin order; menus list every one of them
   const allCats = () => [...S.categories].sort(bySort);
+
+  /* Shop by karat (from each design's Metal field) and Shop by occasion.
+     An occasion page brings together the collections, karat or categories
+     named here, with enquiry buttons. */
+  const KARATS = [
+    { slug: "24k", name: "24K Gold", re: /\b24\s*k/i, img: "", text: "Pure 24 karat gold, for pieces made to be kept and passed on." },
+    { slug: "22k", name: "22K Gold", re: /\b22\s*k/i, img: "assets/img/collections/sanskriti-cover-2026.jpg", text: "Traditional 22 karat gold, from temple necklaces to bangles and jhumkas." },
+    { slug: "18k", name: "18K Gold", re: /\b18\s*k/i, img: "assets/img/collections/nexa-story-2026.jpg", text: "Lighter 18 karat gold, made for everyday wear and for gifting." },
+  ];
+  const karatOf = slug => KARATS.find(k => k.slug === String(slug || "").toLowerCase());
+  const karatUrl = k => `category.html?k=${k.slug}`;
+  const inColls = list => p => list.includes(p.collection);
+  const ofKarat = slug => p => karatOf(slug).re.test(p.metal || "");
+  const OCCASIONS = [
+    { slug: "wedding", name: "Wedding", title: "Wedding Jewellery", img: "assets/img/collections/haveli-story-2026.jpg", colls: ["haveli", "mehfil", "sitara"],
+      text: "Polki, chakri polki and diamond jewellery for the bride, and for every celebration around the wedding.", pick: inColls(["haveli", "mehfil", "sitara"]) },
+    { slug: "diwali", name: "Diwali", title: "Diwali Jewellery", img: "assets/img/collections/mehfil-story-2026.jpg", colls: ["haveli", "mehfil", "carnival", "sitara"],
+      text: "Our Diwali launches: new polki, chakri polki, colourstone and diamond designs for the festival of lights.", pick: inColls(["haveli", "mehfil", "carnival", "sitara"]) },
+    { slug: "gifting", name: "Gifting", title: "Jewellery Gifts", img: "assets/img/collections/nexa-cover-2026.jpg", colls: [], karat: "18k",
+      text: "Light 18K gold pieces that make easy, lasting gifts for the people you love.", pick: ofKarat("18k") },
+    { slug: "engagement", name: "Engagement", title: "Engagement Jewellery", img: "assets/img/collections/sitara-detail-2026.jpg", colls: ["sitara", "evermore"],
+      text: "Rings and diamond jewellery for the moment you say yes.", pick: p => p.category === "rings" || p.collection === "evermore" },
+    { slug: "anniversary", name: "Anniversary", title: "Anniversary Jewellery", img: "assets/img/collections/sitara-story-2026.jpg", colls: ["sitara", "evermore", "carnival"],
+      text: "Diamonds and coloured stones to mark the years you have shared.", pick: inColls(["sitara", "evermore", "carnival"]) },
+    { slug: "birthday", name: "Birthday", title: "Birthday Jewellery", img: "assets/img/collections/carnival-detail-2026.jpg", colls: ["carnival"], karat: "18k",
+      text: "Pieces they will wear every day, in 18K gold and bright colourstones.", pick: p => ofKarat("18k")(p) || p.collection === "carnival" },
+  ];
+  const occasionOf = slug => OCCASIONS.find(o => o.slug === String(slug || "").toLowerCase());
+  const occUrl = o => `occasion.html?o=${o.slug}`;
   // Home page, footer: categories marked "Show on homepage" (all of them if none are marked)
   function featuredCats() {
     const all = allCats(), f = all.filter(c => c.featured !== false);
@@ -188,10 +217,12 @@
         <div class="mega-list">${S.collections.map(c => `<a href="${collUrl(c)}"><span>${esc(c.name)}</span><span>${esc(c.kind)}</span></a>`).join("")}</div>
         <a class="link-arrow mega-all" href="collections.html">All collections <i class="ph ph-arrow-right"></i></a>
       </div>
-      ${cats.length ? `<div class="mega-col">
+      <div class="mega-col">
         <p class="mega-h">Shop by category</p>
-        <div class="mega-cats${cats.length > 8 ? " two" : ""}">${cats.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join("")}</div>
-      </div>` : ""}
+        <div class="mega-cats two">${cats.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join("")}${KARATS.map(k => `<a href="${karatUrl(k)}">${esc(k.name)}</a>`).join("")}</div>
+        <p class="mega-h mega-h2">Shop by occasion</p>
+        <div class="mega-cats two">${OCCASIONS.map(o => `<a href="${occUrl(o)}">${esc(o.name)}</a>`).join("")}</div>
+      </div>
       <div class="mega-feature">
         ${S.collections.slice(0, 3).map(c => `<a class="zoom" href="${collUrl(c)}"><div class="frame">${media(c.cover, c.name + " cover", false, SZ.mega)}</div><p>${esc(c.name)}</p></a>`).join("")}
       </div>`;
@@ -200,8 +231,11 @@
       <a class="d-main" href="collections.html">All Jewellery <i class="ph ph-arrow-right"></i></a>
       <p class="d-h">Collections</p>
       <div class="d-sub">${S.collections.map(c => `<a href="${collUrl(c)}">${esc(c.name)}</a>`).join("")}</div>
-      ${cats.length ? `<p class="d-h">Shop by category</p>
-      <div class="d-sub">${cats.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join("")}</div>` : ""}
+      <p class="d-h">Shop by category</p>
+      <div class="d-sub">${cats.map(c => `<a href="${catUrl(c)}">${esc(c.name)}</a>`).join("")}${KARATS.map(k => `<a href="${karatUrl(k)}">${esc(k.name)}</a>`).join("")}</div>
+      <p class="d-h">Shop by occasion</p>
+      <div class="d-sub">${OCCASIONS.map(o => `<a href="${occUrl(o)}">${esc(o.name)}</a>`).join("")}</div>
+      <a class="d-main" href="gold-rate.html">Gold rate today <i class="ph ph-arrow-right"></i></a>
       <a class="d-main" href="about.html">Our Story <i class="ph ph-arrow-right"></i></a>
       <a class="d-main" href="index.html#stores">Stores <i class="ph ph-arrow-right"></i></a>`;
   }
@@ -221,47 +255,46 @@
     const el = $("#site-footer");
     if (!el) return;
     const s = S.site, soc = s.socials || {}, since = s.since || 1976;
-    const socials = [["instagram", "Instagram", "instagram-logo"], ["facebook", "Facebook", "facebook-logo"], ["youtube", "YouTube", "youtube-logo"]].filter(([k]) => soc[k]);
-    const cats = featuredCats();
     const col = (title, body) => `
       <details class="foot-col" data-foot-col open>
         <summary><h2 class="foot-h">${title}</h2><i class="ph ph-plus" aria-hidden="true"></i></summary>
         <div class="foot-body">${body}</div>
       </details>`;
     const ext = 'target="_blank" rel="noopener"';
+    const wa = (text, label, key) => `<a href="${waLink(text)}" ${ext} data-wa="${key}">${label}</a>`;
+    const li = items => `<ul>${items.filter(Boolean).map(x => `<li>${x}</li>`).join("")}</ul>`;
+    const link = (href, label) => `<a href="${href}">${label}</a>`;
+    const connect = [["instagram", "Instagram", "instagram-logo"], ["facebook", "Facebook", "facebook-logo"], ["youtube", "YouTube", "youtube-logo"], ["tiktok", "TikTok", "tiktok-logo"]]
+      .filter(([k]) => soc[k]).map(([k, label, icon]) => `<a href="${esc(soc[k])}" ${ext}><i class="ph ph-${icon}"></i>${label}</a>`);
     el.innerHTML = `
       <div class="wrap">
         <div class="foot-top">
           <p class="foot-line">Your family jewellers <span class="gold-text">since ${esc(since)}</span></p>
           <a class="btn btn-gold" href="${waGeneral()}" ${ext} data-wa="footer"><i class="ph ph-whatsapp-logo"></i>Chat on WhatsApp</a>
         </div>
-        <div class="foot-grid">
+        <div class="foot-grid foot-grid-6">
           <div class="foot-brand">
             <a class="foot-logo" href="index.html" aria-label="Siroya Jewellers home"><img src="${LOGO_LIGHT}" alt="Siroya Jewellers"></a>
             <p>The trusted Indian family jeweller in Dubai, bringing the world's finest designs to your celebrations.</p>
-            ${socials.length ? `<div class="socials">${socials.map(([k, label, icon]) => `<a href="${esc(soc[k])}" ${ext} aria-label="${label}"><i class="ph ph-${icon}"></i></a>`).join("")}</div>` : ""}
           </div>
-          ${col("Collections", `<ul class="two-col">${S.collections.map(c => `<li><a href="${collUrl(c)}">${esc(c.name)}</a></li>`).join("")}</ul>`)}
-          ${cats.length ? col("Shop by category", `<ul>${cats.map(c => `<li><a href="${catUrl(c)}">${esc(c.name)}</a></li>`).join("")}</ul>`) : ""}
-          ${S.stores.length ? col("Visit", `<ul class="foot-stores">${S.stores.map(st => `
+          ${col("Company", li([link("about.html", "About Siroya"), link("about.html#journey", "Our Journey"), link("awards.html", "Awards &amp; Recognition"), link("about.html#why-siroya", "Why Siroya"), link("careers.html", "Careers")]))}
+          ${col("Collections", li([link("category.html?k=22k", "Gold"), link("collection.html?c=sitara", "Diamond"), link("collection.html?c=haveli", "Polki"), link("occasion.html?o=wedding", "Wedding"), link("collection.html?c=sanskriti-featherlight", "Everyday"), link("occasion.html?o=gifting", "Gifting")]))}
+          ${col("Customer Services", li([link("contact.html", "Contact Us"), wa("Hello Siroya Jewellers, I would like to book a video call to see some designs.", "Book Video Call", "footer-video"), link("my-plan.html", "My Plan"), link("exchange-policy.html#money-back", "Buy-Back Policy"), link("exchange-policy.html", "Exchange Policy"), link("faqs.html", "FAQs"), link("gold-rate.html", "Gold Rate Today")]))}
+          ${S.stores.length ? col("Stores", `<ul class="foot-stores">${S.stores.map(st => `
             <li>
               <b>${esc(st.name)}</b>
+              ${st.address ? `<span class="foot-addr">${esc(st.address)}</span>` : ""}
               <span class="foot-acts">
                 ${st.phone ? `<a href="${telHref(st.phone)}" aria-label="Call ${esc(st.name)}, ${esc(st.phone)}"><i class="ph ph-phone"></i>${esc(st.phone)}</a>` : ""}
-                ${st.map ? `<a href="${esc(st.map)}" ${ext} aria-label="Directions to ${esc(st.name)}"><i class="ph ph-map-pin"></i>Directions</a>` : ""}
+                <a href="${waLink(`Hello Siroya Jewellers, I would like to visit your ${st.name} store.`)}" ${ext} data-wa="footer-store" aria-label="WhatsApp ${esc(st.name)}"><i class="ph ph-whatsapp-logo"></i>WhatsApp</a>
+                ${st.map ? `<a href="${esc(st.map)}" ${ext} aria-label="Google Maps directions to ${esc(st.name)}"><i class="ph ph-map-pin"></i>Google Maps</a>` : ""}
               </span>
             </li>`).join("")}</ul>`) : ""}
-          ${col("Help", `<ul>
-            <li><a href="about.html">Our story</a></li>
-            <li><a href="contact.html">Contact us</a></li>
-            <li><a href="${waLink("Hello Siroya Jewellers, I would like to book a visit to one of your stores.")}" ${ext} data-wa="footer-visit">Book a visit via WhatsApp</a></li>
-            <li><a href="exchange-policy.html">Exchange and money-back</a></li>
-            ${s.email ? `<li><a href="mailto:${esc(s.email)}"><i class="ph ph-envelope-simple"></i>${esc(s.email)}</a></li>` : ""}
-          </ul>`)}
+          ${col("Connect With Us", li([...connect, `<a href="${waGeneral()}" ${ext} data-wa="footer-connect"><i class="ph ph-whatsapp-logo"></i>WhatsApp</a>`, s.email ? `<a href="mailto:${esc(s.email)}"><i class="ph ph-envelope-simple"></i>${esc(s.email)}</a>` : ""]))}
+          ${col("Legal", li([link("privacy-policy.html", "Privacy Policy"), link("terms-of-service.html", "Terms &amp; Conditions"), link("exchange-policy.html#money-back", "Buy-Back Policy"), link("exchange-policy.html", "Exchange Policy"), link("cookie-policy.html", "Cookie Policy")]))}
         </div>
         <div class="foot-base">
           <ul class="foot-pay" role="list" aria-label="Payment methods we accept in store">${[["amex", "American Express"], ["apple-pay", "Apple Pay"], ["tabby", "Tabby"], ["mastercard", "Mastercard"], ["visa", "Visa"]].map(([f, alt]) => `<li><img src="assets/img/payments/${f}.svg" alt="${alt}" width="38" height="24" loading="lazy" decoding="async"></li>`).join("")}</ul>
-          <ul class="foot-legal" role="list" aria-label="Policies">${[["privacy-policy.html", "Privacy policy"], ["contact.html", "Contact information"], ["terms-of-service.html", "Terms of service"], ["refund-policy.html", "Refund policy"], ["exchange-policy.html", "Exchange and money-back"]].map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul>
           <p class="foot-copy">&copy; ${new Date().getFullYear()}, SIROYA Jewellers</p>
           <p class="foot-since">Jewellers to the world since ${esc(since)}</p>
         </div>
@@ -290,23 +323,33 @@
   function goldBar() {
     const head = $("#site-header");
     if (!head || !window.fetch || location.protocol === "file:") return;
-    const KEY = "siroya.goldRate", KS = ["24k", "22k", "21k", "18k"];
+    const KEY = "siroya.goldRate", KS = ["24k", "22k", "platinum"];
+    const LABEL = { "24k": "24K", "22k": "22K", platinum: "Platinum" };
     const bar = document.createElement("div");
     bar.className = "gold-bar";
     bar.setAttribute("role", "status");
-    bar.innerHTML = `<div class="wrap"><span class="gb-label"><i class="gb-dot" aria-hidden="true"></i><span class="gb-long">Gold rate in Dubai</span><span class="gb-short">Dubai gold</span></span>`
-      + KS.map(k => `<span class="gb-rate" data-k="${k}"><b>${k.toUpperCase()}</b> <span data-v>&mdash;</span></span>`).join("")
-      + `<span class="gb-unit">AED / g</span><span class="gb-time" data-time></span></div>`;
+    bar.innerHTML = `<div class="wrap"><span class="gb-label"><i class="gb-dot" aria-hidden="true"></i><span class="gb-long">Gold rate in Dubai</span><span class="gb-short">Dubai</span></span>`
+      + KS.map(k => `<span class="gb-rate" data-k="${k}"><b>${LABEL[k]}</b> <span data-v>&mdash;</span><i class="gb-move" aria-hidden="true"></i></span>`).join("")
+      + `<span class="gb-unit">AED / g</span><span class="gb-time" data-time></span><a class="gb-link" href="gold-rate.html">All rates<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>`;
     head.before(bar);
     document.documentElement.classList.add("has-gold-bar");
     const num = n => Number(n).toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const show = d => {
       if (!d || !d.rates) return false;
-      KS.forEach(k => { const v = $(`[data-k="${k}"] [data-v]`, bar); if (v && d.rates[k]) v.textContent = num(d.rates[k]); });
+      KS.forEach(k => {
+        const box = $(`[data-k="${k}"]`, bar), v = box && $("[data-v]", box);
+        if (!v) return;
+        box.hidden = !d.rates[k];
+        if (d.rates[k]) v.textContent = num(d.rates[k]);
+        const ch = d.change && Number(d.change[k]);
+        const mv = $(".gb-move", box);
+        mv.className = "gb-move" + (ch > 0 ? " up" : ch < 0 ? " down" : "");
+        mv.textContent = ch > 0 ? "\u25B2" : ch < 0 ? "\u25BC" : "";
+      });
       const t = new Date(d.updated);
       const time = isNaN(t) ? "" : t.toLocaleTimeString("en-GB", { timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit" });
       $("[data-time]", bar).textContent = time ? `Updated ${time}` : "";
-      bar.title = `Live spot price${time ? `, updated ${time} Dubai time` : ""}. Prices in store include making charges and VAT.`;
+      bar.title = `${d.source === "manual" ? "Rates set by Siroya Jewellers today" : "Live spot price"}${time ? `, updated ${time} Dubai time` : ""}. Prices in store include making charges and VAT.`;
       bar.classList.toggle("is-stale", !!d.stale);
       return true;
     };
@@ -416,9 +459,8 @@
   /* ---------------- Shared blocks ---------------- */
   const collCard = (c, extra = "") => `
     <a class="coll-card zoom ${extra}" href="${collUrl(c)}">
-      <div class="frame">${media(c.cover, c.name + " cover, portrait 3:4", false, SZ.coll)}
-        <div class="over"><span>${esc(c.kind)}</span><h3>${esc(c.name)}</h3>${extra.includes("with-desc") && c.short ? `<p>${esc(c.short)}</p>` : ""}</div>
-      </div>
+      <div class="frame">${media(c.cover, c.name + " cover, portrait 3:4", false, SZ.coll)}</div>
+      <div class="cap"><span>${esc(c.kind)}</span><h3>${esc(c.name)}</h3>${extra.includes("with-desc") && c.short ? `<p>${esc(c.short)}</p>` : ""}</div>
     </a>`;
   // Metal and stone line: it may wrap only after a comma, never inside a
   // phrase ("18K Gold, / Lab Grown Diamond", not "18K Gold, Lab / Grown")
@@ -543,6 +585,10 @@
       box.classList.toggle("few", cats.length <= 2);
       box.innerHTML = cats.map((c, i) => catTile(c, i)).join("");
     }
+    const shopBy = $("#home-shopby");
+    if (shopBy) shopBy.innerHTML = `
+      <div class="shopby-row"><span>Shop by karat</span><div class="occ-pills">${KARATS.map(k => `<a href="${karatUrl(k)}">${esc(k.name)}</a>`).join("")}</div></div>
+      <div class="shopby-row"><span>Shop by occasion</span><div class="occ-pills">${OCCASIONS.map(o => `<a href="${occUrl(o)}">${esc(o.name)}</a>`).join("")}</div></div>`;
     $("#home-stores").innerHTML = storesHTML();
     $("#home-join").innerHTML = joinBlock();
   }
@@ -583,9 +629,9 @@
 
   /* ---------------- Collection page ---------------- */
   function collection() {
-    const c = coll(params.get("c")) || S.collections[0];
+    const c = params.get("c") ? coll(params.get("c")) : S.collections[0];
     if (!c) { $("#collection").innerHTML = notFound("Collections coming soon", "Our team is preparing this collection. Ask us on WhatsApp what is in store today."); return; }
-    document.title = `${c.name} ${c.kind} | Siroya Jewellers`.replace(/\s+/g, " ");
+    document.title = `${c.name}${c.kind ? `, ${c.kind}` : ""} | Siroya Jewellers Dubai`;
     setMeta(`${c.name} by Siroya Jewellers. ${c.short} Visit our Dubai stores or enquire on WhatsApp.`);
     const items = S.products.filter(p => p.collection === c.slug).sort(bySort);
     const cats = allCats().filter(k => items.some(p => p.category === k.slug));
@@ -680,7 +726,8 @@
   /* ---------------- Category page ---------------- */
   function category() {
     const root = $("#category");
-    const k = catOf(params.get("c"));
+    const kt = karatOf(params.get("k"));
+    const k = kt ? { slug: kt.slug, name: kt.name, description: kt.text, img: kt.img } : catOf(params.get("c"));
     if (!k) {
       document.title = "Shop by category | Siroya Jewellers";
       root.innerHTML = notFound("Find your design", "We could not find that category, but there is plenty to explore. Choose a category below or ask our team on WhatsApp.");
@@ -688,7 +735,7 @@
     }
     document.title = `${k.name} | Siroya Jewellers Dubai`;
     setMeta(`${k.name} by Siroya Jewellers. ${k.description || ""} Visit our Dubai stores or enquire on WhatsApp.`);
-    const items = S.products.filter(p => p.category === k.slug).sort(bySort);
+    const items = (kt ? S.products.filter(p => kt.re.test(p.metal || "")) : S.products.filter(p => p.category === k.slug)).sort(bySort);
     const colls = S.collections.filter(c => items.some(p => p.collection === c.slug));
     const others = allCats().filter(x => x.slug !== k.slug);
     const lname = k.name.toLowerCase();
@@ -698,7 +745,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="collections.html">Jewellery</a><span aria-hidden="true">/</span><span aria-current="page">${esc(k.name)}</span></nav>
         <div class="cat-hero-grid${k.img ? "" : " no-img"}">
           <div class="cat-hero-copy">
-            <span class="eyebrow rv">Shop by category</span>
+            <span class="eyebrow rv">${kt ? "Shop by karat" : "Shop by category"}</span>
             <h1 class="rv" style="--i:1">${esc(k.name)}</h1>
             ${k.description ? `<p class="lede rv" style="--i:2">${esc(k.description)}</p>` : ""}
             ${items.length ? `<p class="cat-stat rv" style="--i:3">${plural(items.length, "design")}${colls.length > 1 ? ` across ${plural(colls.length, "collection")}` : colls.length ? ` from ${esc(colls[0].name)}` : ""}</p>` : ""}
@@ -740,6 +787,101 @@
     // The closing tile follows the column count
     ["(max-width: 1100px)", "(max-width: 640px)", "(max-width: 339px)"].forEach(q => matchMedia(q).addEventListener?.("change", () => { if (gridCols(grid) !== lastCols) render(current); }));
     track("view_item_list", { item_list_id: `category-${k.slug}`, item_list_name: k.name });
+  }
+
+  /* ---------------- Occasion page ---------------- */
+  const karatCard = k => `
+    <a class="coll-card zoom" href="${karatUrl(k)}">
+      <div class="frame">${media(k.img, k.name, false, SZ.coll)}</div>
+      <div class="cap"><span>Shop by karat</span><h3>${esc(k.name)}</h3></div>
+    </a>`;
+  const occTile = (o, i = 0) => `
+    <a class="coll-card zoom rv" style="--i:${i % 3}" href="${occUrl(o)}">
+      <div class="frame">${media(o.img, o.title, false, SZ.coll)}</div>
+      <div class="cap"><span>Shop by occasion</span><h3>${esc(o.name)}</h3><p>${esc(o.text)}</p></div>
+    </a>`;
+  function occasion() {
+    const root = $("#occasion");
+    if (!root) return;
+    const crumbs = last => `<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>${last ? `<a href="occasion.html">Occasions</a><span aria-hidden="true">/</span><span aria-current="page">${esc(last)}</span>` : `<span aria-current="page">Occasions</span>`}</nav>`;
+    const o = occasionOf(params.get("o"));
+    if (!o) {
+      document.title = "Jewellery for every occasion in Dubai | Siroya Jewellers";
+      setMeta("Wedding, Diwali, engagement, anniversary, birthday and gift jewellery from Siroya Jewellers, Dubai. Enquire on WhatsApp or visit our stores.");
+      root.innerHTML = `
+        <section class="cat-hero"><div class="wrap">
+          ${crumbs("")}
+          <div class="cat-hero-grid no-img"><div class="cat-hero-copy">
+            <span class="eyebrow rv">Shop by occasion</span>
+            <h1 class="rv" style="--i:1">Jewellery for every occasion</h1>
+            <p class="lede rv" style="--i:2">From the wedding to the first birthday, find the designs our families choose for the days they remember.</p>
+          </div></div>
+        </div></section>
+        <section class="pad-sm"><div class="wrap"><div class="occ-grid">${OCCASIONS.map(occTile).join("")}</div></div></section>
+        <div>${joinBlock()}</div>`;
+      reveals(root);
+      return;
+    }
+    document.title = `${o.title} in Dubai | Siroya Jewellers`;
+    setMeta(`${o.title} in Dubai from Siroya Jewellers. ${o.text} Enquire on WhatsApp or visit our stores.`);
+    const items = S.products.filter(o.pick).sort(bySort);
+    const colls = o.colls.map(coll).filter(Boolean);
+    const chipColls = S.collections.filter(c => items.some(p => p.collection === c.slug));
+    const kt = o.karat ? karatOf(o.karat) : null;
+    const lname = o.title.toLowerCase();
+    const ask = `Hello Siroya Jewellers, I am looking for ${lname}. Can you help me choose?`;
+    root.innerHTML = `
+      <section class="cat-hero"><div class="wrap">
+        ${crumbs(o.name)}
+        <div class="cat-hero-grid">
+          <div class="cat-hero-copy">
+            <span class="eyebrow rv">Shop by occasion</span>
+            <h1 class="rv" style="--i:1">${esc(o.title)}</h1>
+            <p class="lede rv" style="--i:2">${esc(o.text)}</p>
+            ${items.length ? `<p class="cat-stat rv" style="--i:3">${plural(items.length, "design")} online. Visit a store to see more.</p>` : ""}
+            <div class="occ-ctas rv" style="--i:3">
+              <a class="btn btn-red" href="${waLink(ask)}" target="_blank" rel="noopener" data-wa="occasion"><i class="ph ph-whatsapp-logo"></i>Enquire on WhatsApp</a>
+              <a class="btn btn-line" href="index.html#stores">Visit a store</a>
+            </div>
+          </div>
+          <div class="cat-hero-media rv" style="--i:1"><div class="frame">${media(o.img, o.title, false, SZ.half)}</div></div>
+        </div>
+      </div></section>
+
+      ${colls.length || kt ? `<section class="pad-sm"><div class="wrap">
+        <div class="section-head"><h2 class="rv">Collections for ${esc(o.name.toLowerCase())}</h2></div>
+        <div class="occ-colls">${colls.map(c => collCard(c)).join("")}${kt ? karatCard(kt) : ""}</div>
+      </div></section>` : ""}
+
+      <div class="shop">
+        ${items.length ? filterBar(`Filter ${lname} by collection`, chipColls.length > 1 ? chipColls.map(c => [c.slug, c.name]) : []) : ""}
+        <section class="pad-sm cat-results"><div class="wrap"><div class="grid-products" id="grid"></div></div></section>
+      </div>
+
+      <section class="pad band-paper"><div class="wrap occ-more">
+        <h2 class="rv">More occasions</h2>
+        <div class="occ-pills rv" style="--i:1">${OCCASIONS.filter(x => x !== o).map(x => `<a href="${occUrl(x)}">${esc(x.name)}</a>`).join("")}</div>
+      </div></section>
+      <div>${joinBlock()}</div>`;
+
+    const grid = $("#grid"), count = $(".filterbar .count");
+    let current = "all", lastCols = 0;
+    function render(ck) {
+      current = ck;
+      const list = ck === "all" ? items : items.filter(p => p.collection === ck);
+      if (count) count.textContent = plural(list.length, "design");
+      if (!list.length) {
+        grid.innerHTML = emptyState("New designs arrive in our stores first. Tell us what you have in mind and our team will share what is available today.", ask);
+        return;
+      }
+      const cols = lastCols = gridCols(grid);
+      grid.innerHTML = list.map(productCard).join("") + gridFill(list.length, cols, `More ${lname} is waiting in our stores.`, ask);
+      reveals(grid);
+    }
+    bindChips(ck => { render(ck); track("filter_occasion", { occasion: o.slug, collection: ck }); });
+    render("all");
+    ["(max-width: 1100px)", "(max-width: 640px)", "(max-width: 339px)"].forEach(q => matchMedia(q).addEventListener?.("change", () => { if (gridCols(grid) !== lastCols) render(current); }));
+    track("view_item_list", { item_list_id: `occasion-${o.slug}`, item_list_name: o.title });
   }
 
   /* ---------------- Product page ---------------- */
@@ -1075,7 +1217,7 @@
     if (live) { normalise(); navLists(); footer(); }
     document.documentElement.dataset.catalog = live ? "live" : "static";
     try {
-      ({ home, collections: collectionsIndex, collection, category, product, about }[page] || (() => {}))();
+      ({ home, collections: collectionsIndex, collection, category, occasion, product, about }[page] || (() => {}))();
     } catch (e) {
       console.error(e);
     }

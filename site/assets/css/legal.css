@@ -172,6 +172,27 @@
 .lg-result.is-refund { box-shadow: inset 2px 0 0 var(--red); }
 .lg-result + .lg-result { margin-top: -4px; }
 
+/* ---------- Short info pages (awards, careers, FAQs, my plan) ----------
+   One centred text column, no "On this page" list. */
+.lg-layout.lg-solo { grid-template-columns: minmax(0, min(72ch, 42rem)); }
+.lg-intro .lg-lede { max-width: 40rem; color: var(--ink-2); line-height: 1.7; }
+.lg-solo .lg-body > .lg-sec:first-child { padding-top: 0; }
+
+/* FAQ accordion (native <details>) */
+.lg-faq { border-top: 1px solid var(--line); margin: 0 0 1.15em; }
+.lg-faq details { border-bottom: 1px solid var(--line); }
+.lg-faq summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 14px 0; -webkit-tap-highlight-color: transparent;
+  font-size: 1.02rem; line-height: 1.5; font-weight: 600; color: var(--ink);
+}
+.lg-faq summary::-webkit-details-marker { display: none; }
+.lg-faq summary i { flex: none; font-size: 1.1rem; color: var(--red); transition: transform .35s var(--ease); }
+.lg-faq details[open] summary i { transform: rotate(45deg); }
+.lg-faq summary:hover { color: var(--red); }
+.lg-faq-a { padding: 0 0 20px; color: var(--ink-2); }
+.lg-faq-a > :last-child { margin-bottom: 0; }
+
 /* ---------- Closing panel ---------- */
 .lg-help {
   margin-top: clamp(40px, 5vw, 64px); padding: clamp(26px, 3.4vw, 40px);
@@ -214,6 +235,8 @@
   .lg-policies a { justify-content: center; text-align: center; min-height: 50px; padding: 8px 10px; font-size: 0.68rem; letter-spacing: 0.12em; line-height: 1.4; }
   .lg-policies a:nth-child(odd) { border-right: 1px solid var(--line); }
   .lg-policies a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  /* An odd last link (five policies) spans both columns */
+  .lg-policies a:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
   .lg-sec h2 { margin-bottom: 18px; }
   .lg-contact { padding: 18px; }
   .lg-contact dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }

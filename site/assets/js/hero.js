@@ -81,6 +81,7 @@
       eyebrow: str(s.eyebrow, 50), headline: str(s.headline, 70), text: str(s.text, 160),
       cta_label: str(s.cta_label, 40), cta_link: linkHref(s.cta_link),
       cta2_label: str(s.cta2_label, 40), cta2_link: linkHref(s.cta2_link),
+      cta3_label: str(s.cta3_label, 40), cta3_link: linkHref(s.cta3_link),
       alt: str(s.alt, 140)
     };
   }
@@ -149,6 +150,12 @@
     var ctas = [];
     if (s.cta_label && s.cta_link) ctas.push(cta(s.cta_label, s.cta_link, "btn btn-cream"));
     if (s.cta2_label && s.cta2_link) ctas.push(cta(s.cta2_label, s.cta2_link, "btn btn-line"));
+    if (s.cta3_label && s.cta3_link) {
+      // A WhatsApp button carries the WhatsApp mark
+      var b3 = cta(s.cta3_label, s.cta3_link, "btn btn-line hero-cta3");
+      if (/^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(s.cta3_link)) { b3.insertBefore(h("i", { "class": "ph ph-whatsapp-logo", "aria-hidden": "true" }), b3.firstChild); b3.setAttribute("data-wa", "hero"); }
+      ctas.push(b3);
+    }
     if (ctas.length) kids.push(h("div", { "class": "hero-ctas rv", style: "--i:3" }, ctas));
     return h("div", { "class": "wrap hero-slide-copy" }, [h("div", { "class": "hero-copy" }, kids)]);
   }

@@ -7,7 +7,9 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const { createGoldRate, toRates } = require('../lib/goldrate');
 
-const feed = (price, calls) => async () => {
+// Counts gold (XAU) requests; platinum (XPT) answers 1000 USD/oz.
+const feed = (price, calls) => async url => {
+  if (/XPT$/.test(url)) return { ok: true, json: async () => ({ price: 1000, updatedAt: '2026-12-01T06:00:00Z' }) };
   calls.n++;
   if (price instanceof Error) throw price;
   return { ok: true, json: async () => ({ price, updatedAt: '2026-12-01T06:00:00Z' }) };

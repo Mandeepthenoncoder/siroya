@@ -105,3 +105,28 @@
   .cx-panel { position: relative; height: auto; min-height: 0; padding-top: calc(var(--nav-h) + 48px); }
   .cx-copy { padding-bottom: 48px; }
 }
+
+/* ---------- Photo placement (see siroya.css): words never on the jewellery ----------
+   Wide screens: the chapter photo fills the right, the copy sits on the dark
+   panel to its left. Phones and upright tablets: the photo on top, copy below. */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .cx-panel { background: var(--split-bg); align-items: center; }
+  .cx-media { left: var(--split-at); overflow: hidden; }
+  .cx-media img { object-position: 50% 50%; }
+  .cx-media::after {
+    background:
+      linear-gradient(90deg, var(--split-bg) 0%, rgba(27, 14, 13, 0.55) 8%, rgba(27, 14, 13, 0) 24%),
+      linear-gradient(180deg, rgba(27, 14, 13, 0.5) 0%, rgba(27, 14, 13, 0) 18%);
+  }
+  .cx-copy { padding-top: calc(var(--nav-h) + 24px); }
+  .cx-copy > * { max-width: min(calc(var(--split-at) - var(--gutter) - 24px), 560px); }
+  .cx-title { font-size: clamp(2.6rem, 4.6vw, 5rem); }
+  .cx-tag, .cx-title, .cx-short, .cx-count { text-shadow: none; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .cx-panel { background: var(--split-bg); }
+  .cx-media { bottom: auto; height: min(52svh, 120vw); overflow: hidden; }
+  .cx-media img { object-position: 50% 45%; }
+  .cx-media::after { background: linear-gradient(180deg, rgba(20, 10, 9, 0.45) 0%, rgba(20, 10, 9, 0) 20%, rgba(20, 10, 9, 0) 76%, var(--split-bg) 100%); }
+  .cx-tag, .cx-title, .cx-short, .cx-count { text-shadow: none; }
+}

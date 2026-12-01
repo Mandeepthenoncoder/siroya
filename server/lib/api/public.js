@@ -1,5 +1,5 @@
 'use strict';
-/* Public API: GET /api/catalog, GET /api/gold-rate and POST /api/leads. */
+/* Public API: GET /api/catalog, GET /api/gold-rate (+ /history) and POST /api/leads. */
 const { HttpError, json, publicCache } = require('../http');
 const { safeJson } = require('../validate');
 const { now } = require('../db');
@@ -66,8 +66,9 @@ function leadText(v) {
 function registerPublic(router, { db, leadLimiter, goldRate = createGoldRate({ db }) }) {
   router.get('/api/catalog', async ({ req, res }) => json(req, res, 200, await catalog(db), publicCache()));
 
-  /* Dubai gold rate (AED per gram). The CDN keeps it for 60 s, so the feed is
-     asked about once a minute however many people are on the site. */
+  /* Dubai gold and platinum rate (AED per gram; see lib/goldrate.js for the
+     shape). The CDN keeps it for 60 s, so the feed is asked about once a
+     minute however many people are on the site. */
   router.get('/api/gold-rate', async ({ req, res }) => {
     let rate;
     try {
@@ -76,6 +77,13 @@ function registerPublic(router, { db, leadLimiter, goldRate = createGoldRate({ d
       throw new HttpError(503, 'Gold rate is unavailable right now');
     }
     json(req, res, 200, rate, publicCache(60, 600));
+  });
+
+  /* Daily snapshots for the chart on gold-rate.html: ?days=30|90|365. A rate
+     is fetched first (best effort) so today's point exists. */
+  router.get('/api/gold-rate/history', async ({ req, res, query }) => {
+    try { await goldRate.get(); } catch { /* history still answers */ }
+    json(req, res, 200, await goldRate.history(query.get('days')), publicCache(600, 3600));
   });
 
   router.post('/api/leads', async ({ req, res, body }) => {

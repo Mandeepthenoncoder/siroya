@@ -221,12 +221,15 @@ section { position: relative; }
 .rail-controls { display: flex; gap: 8px; }
 .rail-controls button { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 1.1rem; display: grid; place-items: center; transition: background-color .3s var(--ease); }
 .rail-controls button:hover { background: var(--ink); color: var(--cream); }
-.coll-card { display: grid; gap: 14px; }
+.coll-card { display: grid; gap: 14px; align-content: start; }
 .coll-card .frame { aspect-ratio: 3 / 4; }
-.coll-card .frame::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60%; background: linear-gradient(transparent, rgba(36, 26, 25, 0.75)); }
-.coll-card .over { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 2; color: var(--cream); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
-.coll-card .over h3 { font-size: 1.5rem; }
-.coll-card .over span { display: block; line-height: 1.35; margin-bottom: 4px; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9; }
+/* The name sits under the photo, never on it */
+.coll-card .cap { display: grid; gap: 4px; }
+.coll-card .cap span { display: block; line-height: 1.35; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--gold); }
+.coll-card .cap h3 { font-size: 1.4rem; line-height: 1.15; transition: color .3s var(--ease); }
+.coll-card .cap p { font-size: 0.92rem; color: var(--ink-2); margin-top: 2px; }
+.coll-card:hover .cap h3 { color: var(--red); }
+.on-dark .coll-card .cap p { color: rgba(245, 242, 236, 0.75); }
 
 .rail-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
 
@@ -260,11 +263,11 @@ section { position: relative; }
 .tile { border-radius: var(--r); padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; position: relative; overflow: hidden; min-height: 240px; }
 .tile i { font-size: 1.8rem; color: var(--gold); margin-bottom: auto; }
 .tile p { color: var(--ink-2); max-width: 40ch; }
-.tile.t-a { grid-column: span 7; grid-row: span 2; color: var(--cream); min-height: 500px; }
-.tile.t-a .frame { position: absolute; inset: 0; border-radius: 0; }
-.tile.t-a .frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(36, 26, 25, 0.75)); }
-.tile.t-a > *:not(.frame) { position: relative; z-index: 1; }
-.tile.t-a p { color: rgba(245, 242, 236, 0.85); }
+.tile.t-a { grid-column: span 7; grid-row: span 2; color: var(--cream); background: var(--ink); padding: 0; justify-content: flex-start; gap: 0; }
+.tile.t-a .frame { position: relative; border-radius: 0; aspect-ratio: 16 / 9; flex: 1 1 auto; min-height: 260px; }
+.tile.t-a .t-copy { padding: clamp(22px, 2.6vw, 36px); display: grid; gap: 10px; }
+.tile.t-a .t-sub { font-family: var(--serif); color: var(--gold-2); font-size: 1.05rem; letter-spacing: 0.04em; }
+.tile.t-a p { color: rgba(245, 242, 236, 0.85); max-width: 60ch; }
 .tile.t-b { grid-column: span 5; background: var(--red); color: var(--cream); }
 .tile.t-b p { color: rgba(245, 242, 236, 0.82); }
 .tile.t-b i { color: var(--gold-2); }
@@ -621,7 +624,7 @@ section { position: relative; }
 .c-index .coll-card.wide .frame { aspect-ratio: auto; height: 100%; min-height: 100%; }
 .c-index .coll-card .frame { aspect-ratio: 4 / 5; }
 .c-index .coll-card.full .frame { aspect-ratio: 21 / 8; }
-.c-index .coll-card .over p { font-size: 0.92rem; opacity: 0.9; margin-top: 6px; max-width: 40ch; }
+.c-index .coll-card .cap p { max-width: 40ch; }
 
 /* ---------- Reveal motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -675,7 +678,7 @@ section { position: relative; }
   .pillars .sticky { position: static; }
   .pillars .sticky .frame { aspect-ratio: 16 / 10; }
   .bento .tile { grid-column: span 12 !important; grid-row: auto !important; }
-  .tile.t-a { min-height: 380px; }
+  .tile.t-a .frame { min-height: 0; }
   .tile.t-d { flex-direction: column; align-items: flex-start; gap: 16px; }
   /* Collections index: two per row, first (and an odd last) card full width */
   .c-index .coll-card, .c-index .coll-card.wide, .c-index .coll-card.full { grid-column: span 6; }
@@ -733,10 +736,9 @@ section { position: relative; }
   .c-index { gap: 12px; }
   .c-index .coll-card .frame, .c-index .coll-card.wide .frame, .c-index .coll-card.full .frame { aspect-ratio: 3 / 4; }
   .c-index .coll-card.m-full .frame { aspect-ratio: 4 / 3; }
-  .c-index .coll-card:not(.m-full) .over { left: 12px; right: 12px; bottom: 12px; }
-  .c-index .coll-card:not(.m-full) .over h3 { font-size: 1.12rem; line-height: 1.2; }
-  .c-index .coll-card:not(.m-full) .over span { display: block; font-size: 0.6rem; letter-spacing: 0.12em; line-height: 1.4; margin-bottom: 4px; }
-  .c-index .coll-card:not(.m-full) .over p { display: none; }
+  .c-index .coll-card:not(.m-full) .cap h3 { font-size: 1.12rem; line-height: 1.2; }
+  .c-index .coll-card:not(.m-full) .cap span { font-size: 0.6rem; letter-spacing: 0.12em; }
+  .c-index .coll-card:not(.m-full) .cap p { display: none; }
   .c-index .coll-card .frame::after { height: 65%; }
 
   /* Product page */
@@ -867,8 +869,6 @@ p, .lede { text-wrap: pretty; }
   .rail.rail-cats { grid-auto-columns: calc((100% - 4 * 14px) / 5); gap: 14px; }
 }
 @media (max-width: 960px) {
-  .tile.t-a { min-height: 440px; }
-  .tile.t-a .frame::after { background: linear-gradient(180deg, transparent 25%, rgba(36, 26, 25, 0.55) 52%, rgba(36, 26, 25, 0.88) 100%); }
 }
 /* Product page on tablets: photo and details side by side */
 @media (min-width: 761px) and (max-width: 960px) {
@@ -1014,3 +1014,81 @@ p, .lede { text-wrap: pretty; }
   .gb-short { display: inline; }
 }
 @media (max-width: 380px) { .gold-bar [data-k="21k"] { display: none; } }
+
+/* ---------- Photo placement: the words never sit on the jewellery ----------
+   Full-screen photos (homepage banner, collection banners). Wide screens: the
+   photo fills the right of the screen and the words sit on a dark panel to
+   its left. Phones and upright tablets: the photo on top, the words below.
+   A homepage banner set to "centre" in the admin keeps the full-bleed look.
+   hero.css and collections.css apply the same layout to the slideshow and
+   the collections showcase. */
+:root { --split-bg: #1b0e0d; --split-at: 42%; --stack-h: min(56svh, 128vw); }
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .hero:not([data-align="center"]), .c-hero { background: var(--split-bg); align-items: center; }
+  .hero:not([data-align="center"]) .hero-media, .c-hero .hero-media { left: var(--split-at); overflow: hidden; }
+  .hero:not([data-align="center"]) .hero-media img, .c-hero .hero-media img { object-position: 50% 50%; }
+  .hero:not([data-align="center"]) .hero-media::after, .c-hero .hero-media::after {
+    background:
+      linear-gradient(90deg, var(--split-bg) 0%, rgba(27, 14, 13, 0.55) 8%, rgba(27, 14, 13, 0) 24%),
+      linear-gradient(180deg, rgba(27, 14, 13, 0.5) 0%, rgba(27, 14, 13, 0) 18%),
+      linear-gradient(0deg, rgba(27, 14, 13, 0.45) 0%, rgba(27, 14, 13, 0) 16%);
+  }
+  .hero:not([data-align="center"]) .hero-copy, .c-hero .hero-copy { max-width: min(calc(var(--split-at) - var(--gutter) - 24px), 560px); padding-top: calc(var(--nav-h) + 24px); }
+  .hero:not([data-align="center"]) h1, .hero:not([data-align="center"]) .hero-title, .c-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.6rem); }
+  .hero:not([data-align="center"]) h1, .hero:not([data-align="center"]) .hero-copy .lede, .c-hero h1, .c-hero .lede { text-shadow: none; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero:not([data-align="center"]), .c-hero { background: var(--split-bg); flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 0; }
+  .hero:not([data-align="center"]) > .hero-media, .c-hero > .hero-media { position: relative; inset: auto; flex: none; height: var(--stack-h); overflow: hidden; }
+  .hero:not([data-align="center"]) > .hero-media.hero-old { position: absolute; inset: 0 0 auto 0; }
+  .hero:not([data-align="center"]) .hero-media::after, .c-hero .hero-media::after {
+    background: linear-gradient(180deg, rgba(27, 14, 13, 0.5) 0%, rgba(27, 14, 13, 0) 20%, rgba(27, 14, 13, 0) 78%, var(--split-bg) 100%);
+  }
+  .hero:not([data-align="center"]) .hero-copy, .c-hero .hero-copy { padding-top: 6px; }
+  .hero:not([data-align="center"]) h1, .hero:not([data-align="center"]) .hero-copy .lede, .c-hero h1, .c-hero .lede { text-shadow: none; }
+}
+
+/* ---------- Footer: Company / Collections / Customer Services / Stores / Connect / Legal ---------- */
+.foot-grid.foot-grid-6 { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); }
+.foot-grid-6 .foot-brand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+.foot-grid-6 .foot-brand p { max-width: 60ch; }
+.foot-addr { font-size: 0.82rem; line-height: 1.5; color: rgba(245, 242, 236, 0.62); }
+.foot-grid-6 .foot-h { white-space: normal; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .foot-grid.foot-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Mega menu: second heading in a column ---------- */
+.mega-h2 { margin-top: 18px; }
+
+/* ---------- Shop by karat / occasion ---------- */
+.shopby { display: grid; gap: 14px; justify-items: center; margin-top: clamp(32px, 4vw, 48px); }
+.shopby-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+.shopby-row > span { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--ink-2); }
+.occ-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.occ-pills a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 0.86rem; letter-spacing: 0.04em; transition: border-color .3s var(--ease), color .3s var(--ease); }
+.occ-pills a:hover { border-color: var(--red); color: var(--red); }
+.occ-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.occ-colls, .occ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.occ-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.occ-more { display: grid; gap: 20px; justify-items: center; text-align: center; }
+@media (max-width: 760px) {
+  .occ-colls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .occ-colls .coll-card .cap h3 { font-size: 1.12rem; }
+  .occ-ctas .btn { flex: 1 1 auto; }
+  .shopby-row { flex-direction: column; gap: 8px; }
+}
+
+/* ---------- Gold bar: movement arrows and the link to every rate ---------- */
+.gb-move { font-style: normal; font-size: 0.62em; margin-left: 3px; vertical-align: 1px; }
+.gb-move.up { color: #7BD88F; }
+.gb-move.down { color: #F08A7E; }
+.gb-link { display: inline-flex; align-items: center; gap: 4px; color: var(--gold-2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.gb-link:hover { color: var(--cream); }
+.gb-link i { font-size: 1.1em; }
+.gold-bar a.gb-link { text-decoration: none; }
+@media (max-width: 760px) {
+  .gb-unit { display: none; }
+  .gb-link { font-size: 0; gap: 0; }
+  .gb-link i { font-size: 0.86rem; }
+}

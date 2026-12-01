@@ -22,6 +22,8 @@ const { registerPublic } = require('./lib/api/public');
 const { registerAdmin } = require('./lib/api/admin');
 const { registerTraffic } = require('./lib/api/traffic');
 const { registerHomepage } = require('./lib/api/homepage');
+const { registerGold } = require('./lib/api/gold');
+const { createGoldRate } = require('./lib/goldrate');
 const {
   HttpError, setSecurityHeaders, sendError, contentType, readJson, clientIp, json,
 } = require('./lib/http');
@@ -52,22 +54,26 @@ function cronAuthorized(req, secret) {
    storage       media storage (default: R2 when R2_ACCOUNT_ID is set, else disk)
    timers        nightly maintenance timers (default: on locally, off on Vercel)
    seed          import data.js into an empty database (default true)
+   goldRate      gold rate source (default createGoldRate({ db }); tests pass a stubbed feed)
    The returned handler(req, res) runs migrations, the first-run seed and the
    modules' start-up work once (handler.ready()) before the first API request. */
-function createApp({ env, db, siteDir = SITE_DIR, storage, timers = !isServerless(), seed: doSeed = true }) {
+function createApp({ env, db, siteDir = SITE_DIR, storage, timers = !isServerless(), seed: doSeed = true, goldRate = createGoldRate({ db }) }) {
   const media = storage || createStorage({ siteDir });
   const auth = createAuth(env);
   const leadLimiter = createLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
   const loginLimiter = createLimiter({ limit: 10, windowMs: 15 * 60 * 1000 });
+  const alertLimiter = createLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
   const serveStatic = createStatic(siteDir);
   const router = new Router();
-  registerPublic(router, { db, leadLimiter });
+  registerPublic(router, { db, leadLimiter, goldRate });
+  registerGold(router, { db, goldRate, alertLimiter });
   registerAdmin(router, { db, auth, env, loginLimiter, siteDir, storage: media });
   const traffic = registerTraffic(router, { db, env, timers });
   const homepage = registerHomepage(router, { db, siteDir, storage: media });
 
   /* Daily maintenance (Vercel cron, 00:01 Dubai): analytics retention purge
-     and rollups, plus the local video temp sweep. */
+     and rollups, the local video temp sweep, and the gold rate's daily
+     snapshot + history pruning. */
   router.get('/api/cron/daily', async ({ req }) => {
     const secret = env.CRON_SECRET || '';
     if (!secret) throw new HttpError(404, 'Not found');
@@ -75,7 +81,8 @@ function createApp({ env, db, siteDir = SITE_DIR, storage, timers = !isServerles
     const started = Date.now();
     const analytics = await traffic.maintain();
     const swept = homepage.sweep();
-    return { ok: true, analytics, swept, ms: Date.now() - started };
+    const gold = await goldRate.daily().catch(err => ({ error: err.message || String(err) }));
+    return { ok: true, analytics, swept, gold, ms: Date.now() - started };
   });
 
   let ready = null;
@@ -206,6 +213,7 @@ function createApp({ env, db, siteDir = SITE_DIR, storage, timers = !isServerles
   handler.ready = init;
   handler.traffic = traffic;
   handler.homepage = homepage;
+  handler.goldRate = goldRate;
   handler.storage = media;
   return handler;
 }

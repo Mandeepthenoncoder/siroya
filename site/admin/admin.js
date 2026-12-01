@@ -7,6 +7,7 @@ import { categoriesList, categoryEdit, collectionsList, collectionEdit } from ".
 import { storesList, storeEdit, leadsView, settingsView, leadContact } from "./more.js";
 import { renderTrafficPage, renderDashboardTraffic } from "./traffic.js";
 import { renderHomepage } from "./homepage.js";
+import { goldRateView } from "./goldrate.js";
 
 const app = $("#app");
 const LOGO = "../assets/img/logo/siroya-red.png";
@@ -20,6 +21,7 @@ const NAV = [
   { key: "homepage", href: "#/homepage", label: "Homepage", icon: "house-line" },
   { key: "stores", href: "#/stores", label: "Stores", icon: "storefront" },
   { key: "leads", href: "#/leads", label: "Leads", icon: "chat-circle-text", tab: true },
+  { key: "gold", href: "#/gold-rate", label: "Gold rate", icon: "coins" },
   { key: "settings", href: "#/settings", label: "Settings", icon: "gear-six" }
 ];
 
@@ -36,6 +38,7 @@ const ROUTES = [
   { re: /^\/stores$/, view: storesList, nav: "stores", title: "Stores" },
   { re: /^\/stores\/(new|\d+)$/, view: storeEdit, nav: "stores", title: "Store", detail: true },
   { re: /^\/leads$/, view: leadsView, nav: "leads", title: "Leads" },
+  { re: /^\/gold-rate$/, view: goldRateView, nav: "gold", title: "Gold rate" },
   { re: /^\/settings$/, view: settingsView, nav: "settings", title: "Settings", form: true }
 ];
 

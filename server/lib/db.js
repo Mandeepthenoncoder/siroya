@@ -110,6 +110,8 @@ const MIGRATIONS = [
   `,
   // v2: first-party analytics events + daily rollups (docs/TRAFFIC-SPEC.md)
   require('./analytics').ANALYTICS_SCHEMA_SQL,
+  // v3: gold rate daily history + gold price alert sign-ups (lib/goldrate.js)
+  require('./goldrate').GOLD_SCHEMA_SQL,
 ];
 
 /* Where the database lives. Explicit argument first, then TURSO_DATABASE_URL,

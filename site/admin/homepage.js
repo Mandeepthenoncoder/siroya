@@ -44,8 +44,8 @@ export const validLink = v => HTTPS_RE.test(v) || (LINK_RE.test(v) && !v.include
 const S = v => (typeof v === "string" ? v : v == null ? "" : String(v));
 const line = v => S(v).replace(/\s+/g, " ").trim();
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
-const blankSlide = () => ({ image: "", image_mobile: "", focus: "right", eyebrow: "", headline: "", text: "", cta_label: "", cta_link: "", cta2_label: "", cta2_link: "", alt: "" });
-const TEXT_KEYS = ["eyebrow", "headline", "text", "cta_label", "cta_link", "cta2_label", "cta2_link", "alt"];
+const blankSlide = () => ({ image: "", image_mobile: "", focus: "right", eyebrow: "", headline: "", text: "", cta_label: "", cta_link: "", cta2_label: "", cta2_link: "", cta3_label: "", cta3_link: "", alt: "" });
+const TEXT_KEYS = ["eyebrow", "headline", "text", "cta_label", "cta_link", "cta2_label", "cta2_link", "cta3_label", "cta3_link", "alt"];
 
 function normSlide(x) {
   const s = blankSlide();
@@ -659,6 +659,7 @@ function editor(container, cx, st, lists) {
     bind(alt, s, "alt"); bind(eyebrow, s, "eyebrow"); bind(headline, s, "headline", () => paintHead()); bind(text, s, "text");
     const b1 = buttonSet({ title: "Main button", s, lk: "cta_label", ln: "cta_link", ph: "e.g. Explore collections" });
     const b2 = buttonSet({ title: "Second button", optional: true, s, lk: "cta2_label", ln: "cta2_link", ph: "e.g. Our story" });
+    const b3 = buttonSet({ title: "Third button", optional: true, s, lk: "cta3_label", ln: "cta3_link", ph: "e.g. Chat on WhatsApp" });
 
     const thumb = h("span", { class: "hp-thumb", "aria-hidden": "true" });
     const nameEl = h("strong", { class: "hp-tname-n" }), sumEl = h("span", { class: "hp-tname-s" });
@@ -692,7 +693,7 @@ function editor(container, cx, st, lists) {
       alt.input.placeholder = vid ? "e.g. A woman laughing in a sunlit room, wearing a diamond necklace" : "e.g. A bride wearing a gold temple necklace";
     }
     const wordsSec = h("div", { class: "hp-sec" }, sub("Words"), eyebrow.wrap, headline.wrap, text.wrap);
-    const btnSec = h("div", { class: "hp-sec" }, sub("Buttons"), b1.el, b2.el, h("p", { class: "hint", text: "Leave the button text empty to hide that button." }));
+    const btnSec = h("div", { class: "hp-sec" }, sub("Buttons"), b1.el, b2.el, b3.el, h("p", { class: "hint", text: "Leave the button text empty to hide that button." }));
     const body = h("div", { class: "hp-slide-body", id: bodyId }, mediaSec, wordsSec, btnSec);
     const el = h("li", { class: "hp-slide", dataset: { key } }, head, body);
     el.addEventListener("focusin", () => setActive(st.hero.slides.indexOf(s)));
@@ -725,7 +726,7 @@ function editor(container, cx, st, lists) {
       paintHead(); applyOpen();
     }
     const targets = { image: desk, image_mobile: phone, alt: T(alt), eyebrow: T(eyebrow), headline: T(headline), text: T(text),
-      cta_label: T(b1.label), cta_link: b1.link, cta2_label: T(b2.label), cta2_link: b2.link };
+      cta_label: T(b1.label), cta_link: b1.link, cta2_label: T(b2.label), cta2_link: b2.link, cta3_label: T(b3.label), cta3_link: b3.link };
     return {
       el, setMode, setOpen, isOpen: () => open,
       busy: () => desk.busy() || phone.busy(),
@@ -987,12 +988,12 @@ function editor(container, cx, st, lists) {
       }));
     }
     function paintCopy(s) {
-      const eyebrow = line(s.eyebrow), head = line(s.headline), text = line(s.text), b1 = line(s.cta_label), b2 = line(s.cta2_label);
+      const eyebrow = line(s.eyebrow), head = line(s.headline), text = line(s.text), b1 = line(s.cta_label), b2 = line(s.cta2_label), b3 = line(s.cta3_label);
       fill(copy,
         eyebrow ? h("span", { class: "hpv-eyebrow", text: eyebrow }) : null,
         head ? h("div", { class: "hpv-h1", text: head }) : null,
         text ? h("p", { class: "hpv-lede", text }) : null,
-        b1 || b2 ? h("div", { class: "hpv-ctas" }, b1 ? h("span", { class: "hpv-btn hpv-btn-cream", text: b1 }) : null, b2 ? h("span", { class: "hpv-btn hpv-btn-line", text: b2 }) : null) : null);
+        b1 || b2 || b3 ? h("div", { class: "hpv-ctas" }, b1 ? h("span", { class: "hpv-btn hpv-btn-cream", text: b1 }) : null, b2 ? h("span", { class: "hpv-btn hpv-btn-line", text: b2 }) : null, b3 ? h("span", { class: "hpv-btn hpv-btn-line", text: b3 }) : null) : null);
     }
     /* Same order as the public bar: Pause / Play, one line per slide, count, previous, next. */
     function paintChrome(mode, i, phone, hasVideo) {
@@ -1123,7 +1124,7 @@ function editor(container, cx, st, lists) {
     slides.forEach((s, i) => {
       const c = cards.get(s), shown = m === "slideshow" || i === 0;
       if (m !== "video" && shown && !s.image) problems.push({ t: c.target("image"), card: c, msg: m === "slideshow" && slides.length > 1 ? "Add a desktop image, or remove this slide." : "Add a desktop image." });
-      [["cta_label", "cta_link"], ["cta2_label", "cta2_link"]].forEach(([lk, ln]) => {
+      [["cta_label", "cta_link"], ["cta2_label", "cta2_link"], ["cta3_label", "cta3_link"]].forEach(([lk, ln]) => {
         if (!line(s[lk])) return;
         const v = S(s[ln]).trim();
         const msg = !v ? "Choose where this button goes." : !validLink(v) ? LINK_MSG : "";

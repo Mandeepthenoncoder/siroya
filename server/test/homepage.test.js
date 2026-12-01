@@ -92,7 +92,7 @@ function base() {
   h.hero.slides.push({
     image: 'uploads/2026/10/abcdef0123456789.jpg', image_mobile: 'uploads/2026/10/0123456789abcdef.webp', focus: 'center',
     eyebrow: 'New', headline: 'Second slide', text: 'Text', cta_label: 'Shop', cta_link: 'collections.html',
-    cta2_label: '', cta2_link: '', alt: 'A ring',
+    cta2_label: '', cta2_link: '', cta3_label: '', cta3_link: '', alt: 'A ring',
   });
   h.hero.video = { src: 'uploads/2026/10/aaaaaaaaaaaaaaaa.mp4', src_mobile: '', poster: 'uploads/2026/10/bbbbbbbbbbbbbbbb.jpg', poster_mobile: '' };
   return h;
@@ -575,7 +575,7 @@ describe('homepage: validate structure, required fields and clamping', () => {
     const v = H.validate(h);
     assert.deepEqual(Object.keys(v), ['hero', 'featured']);
     assert.deepEqual(Object.keys(v.hero), ['mode', 'slides', 'video', 'interval', 'overlay', 'align']);
-    assert.deepEqual(Object.keys(v.hero.slides[0]), ['image', 'image_mobile', 'focus', 'eyebrow', 'headline', 'text', 'cta_label', 'cta_link', 'cta2_label', 'cta2_link', 'alt']);
+    assert.deepEqual(Object.keys(v.hero.slides[0]), ['image', 'image_mobile', 'focus', 'eyebrow', 'headline', 'text', 'cta_label', 'cta_link', 'cta2_label', 'cta2_link', 'cta3_label', 'cta3_link', 'alt']);
     assert.deepEqual(Object.keys(v.hero.video), ['src', 'src_mobile', 'poster', 'poster_mobile']);
     assert.deepEqual(Object.keys(v.featured), ['collection', 'image', 'headline', 'text', 'cta_label']);
   });

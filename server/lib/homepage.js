@@ -60,6 +60,8 @@ const DEFAULT_HOMEPAGE = Object.freeze({
       cta_link: 'collections.html',
       cta2_label: 'Our story',
       cta2_link: 'about.html',
+      cta3_label: '',
+      cta3_link: '',
       alt: 'A mother fastening a gold temple necklace on her daughter before the wedding',
     }],
     video: { src: '', src_mobile: '', poster: '', poster_mobile: '' },
@@ -176,11 +178,14 @@ function cleanSlide(raw, index, needImage) {
     cta_link: link(raw.cta_link, `${p} button 1 link`),
     cta2_label: line(raw.cta2_label, CAPS.ctaLabel, `${p} button 2 label`),
     cta2_link: link(raw.cta2_link, `${p} button 2 link`),
+    cta3_label: line(raw.cta3_label, CAPS.ctaLabel, `${p} button 3 label`),
+    cta3_link: link(raw.cta3_link, `${p} button 3 link`),
     alt: line(raw.alt, CAPS.alt, `${p} image description`),
   };
   if (needImage && !out.image) throw bad(`${p} needs a desktop image`);
   if (out.cta_label && !out.cta_link) throw bad(`${p} button 1 needs a link`);
   if (out.cta2_label && !out.cta2_link) throw bad(`${p} button 2 needs a link`);
+  if (out.cta3_label && !out.cta3_link) throw bad(`${p} button 3 needs a link`);
   return out;
 }
 
